@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 5: Sáng tạo nội dung với AI — Digital Portfolio Đinh Thị Thảo Linh</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <canvas id="gold-dust-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-clouds" aria-hidden="true">
+    <svg class="cloud-svg cloud-top-left" viewBox="0 0 360 180">
+      <path stroke-width="1.35" d="M24 128c-12-2-20-13-16-25 4-11 16-16 28-14 6-18 27-29 46-22 10-24 38-36 62-26 16 7 25 22 26 38 15-8 35-4 45 10 9 12 7 30-5 40 16 3 27 16 25 30-2 15-17 24-35 21H48c-13 0-24-8-24-22z"/>
+    </svg>
+    <svg class="cloud-svg cloud-mid-right" viewBox="0 0 420 220">
+      <path stroke-width="1.35" d="M40 156c-18-6-26-26-16-42 8-14 26-20 42-15 11-26 42-38 69-28 15-26 49-38 78-24 22 10 34 33 31 56 22-12 52-6 66 15 12 18 8 42-8 55 18 4 30 18 28 34-3 18-22 27-44 24H66c-14 0-26-11-26-25z"/>
+    </svg>
+  </div>
+
+  <nav class="site-nav" aria-label="Điều hướng chính">
+    <div class="site-nav-inner">
+      <a class="nav-brand" data-page="home" href="index.html">
+        <span class="nav-brand-seal">TL</span>
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">Đinh Thị Thảo Linh</span>
+          <span class="nav-brand-sub">Digital Portfolio · K70VH-B</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu">☰</button>
+      <ul class="nav-links">
+        <li><a data-page="home" href="index.html">✿ Giới thiệu</a></li>
+        <li class="nav-dropdown">
+          <a class="active" data-page="du-an" href="du-an.html">◈ Dự án (6 bài) ▾</a>
+          <div class="nav-dropdown-menu">
+            <a data-page="du-an" href="du-an.html">✦ Tổng quan 6 bài tập</a>
+            <a data-page="bai-1" href="bai-1.html">01 · Quản lý tệp và thư mục</a>
+            <a data-page="bai-2" href="bai-2.html">02 · Tìm kiếm &amp; đánh giá thông tin</a>
+            <a data-page="bai-3" href="bai-3.html">03 · Viết Prompt hiệu quả</a>
+            <a data-page="bai-4" href="bai-4.html">04 · Hợp tác trực tuyến</a>
+            <a class="active" data-page="bai-5" href="bai-5.html">05 · Sáng tạo nội dung với AI</a>
+            <a data-page="bai-6" href="bai-6.html">06 · AI có trách nhiệm</a>
+          </div>
+        </li>
+        <li><a data-page="tong-ket" href="tong-ket.html">✦ Tổng kết</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb-bar">
+      <a data-page="home" href="index.html">Giới thiệu</a>
+      <span class="breadcrumb-sep">/</span>
+      <a data-page="du-an" href="du-an.html">Dự án</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Bài 5: Sáng tạo nội dung với AI</span>
+    </div>
+
+    <section class="page-hero">
+      <span class="corner-ornament corner-tl"></span>
+      <span class="corner-ornament corner-tr"></span>
+      <span class="corner-ornament corner-bl"></span>
+      <span class="corner-ornament corner-br"></span>
+      <div class="page-hero-content">
+        <div class="hero-eyebrow">✦ Chương 5 · Mục 5.4 · Công nghệ số &amp; AI ✦</div>
+        <h1>Bài 5: Sáng tạo nội dung với AI</h1>
+        <p>Ứng dụng AI hỗ trợ biên soạn, minh họa và sáng tạo sản phẩm số có thẩm mỹ</p>
+      </div>
+      <div class="seal-stamp seal-stamp--lg">
+        <span class="seal-stamp-top">MỤC 5.4</span>
+        <span class="seal-stamp-main">BÀI<br/>05</span>
+      </div>
+    </section>
+
+    <!-- 1. Chủ đề, Công cụ AI & Ảnh minh họa Stable Diffusion -->
+    <section class="section-block reveal">
+      <div class="glass-card" style="margin-bottom:1.6rem;">
+        <div class="card-kicker">✦ Sản phẩm nội dung số đa phương tiện</div>
+        <h2 class="section-title" style="margin-bottom:1rem;">
+          Trí tuệ nhân tạo: Người thầy của tương lai hay thách thức của nền giáo dục truyền thống?
+        </h2>
+        <div class="bio-chips" style="padding-top:0; border-top:0; margin-bottom:1.3rem;">
+          <span class="chip">✦ Google Gemini — Tạo &amp; biên tập văn bản</span>
+          <span class="chip">◈ Stable Diffusion — Tạo hình ảnh minh họa</span>
+          <span class="chip">✿ Canva AI / Magic Design — Thiết kế Infographic</span>
+        </div>
+
+        <figure class="evidence-figure">
+          <img src="assets/images/bai5-classroom-ai.jpg" alt="Lớp học tương lai nơi học sinh và giáo viên tương tác với màn hình holographic do Stable Diffusion tạo" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">
+            Hình ảnh minh họa: Lớp học tương lai nơi học sinh và giáo viên cùng tương tác với màn hình holographic do <strong>Stable Diffusion</strong> tạo.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Bài luận Phần I (Interactive Reader with Font Toggle & Expand/Collapse) -->
+    <section class="section-block reveal">
+      <div class="glass-card">
+        <div class="essay-controls">
+          <div>
+            <div class="card-kicker" style="margin-bottom:0.2rem;">✦ Phần I · Toàn văn tiểu luận</div>
+            <h3 class="card-heading" style="margin-bottom:0;">Nghịch lý, Cơ hội, Giới hạn &amp; Phản tư (9 đoạn)</h3>
+          </div>
+          <div style="display:flex; gap:0.55rem; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" type="button" data-font-toggle>Cỡ chữ: Chuẩn</button>
+            <button class="btn btn-primary btn-sm" type="button" data-toggle-essay="essay-part-1">Đọc toàn bộ ▾</button>
+          </div>
+        </div>
+
+        <div id="essay-part-1" class="essay-body collapsed">
+          <p>
+            Có một nghịch lý đang hiện hữu trong lớp học của thời đại số, đó là con người càng tiến gần đến một thế giới nơi mọi câu trả lời đều nằm trong tầm tay, câu hỏi về năng lực tư duy độc lập càng trở nên cấp thiết. Chỉ bằng vài dòng lệnh, một học sinh có thể nhận được lời giải cho bài toán khó, bản phân tích một tác phẩm văn học hay thậm chí một bài luận hoàn chỉnh. Những công việc từng đòi hỏi hàng giờ tìm tòi, suy ngẫm giờ đây có thể được thực hiện trong vài giây. Trí tuệ nhân tạo (AI) không chỉ làm thay đổi phương thức tiếp cận tri thức mà còn đặt lại những vấn đề căn bản của giáo dục: Học để biết hay học để hiểu? Tiếp nhận tri thức hay kiến tạo tri thức? Và sâu xa hơn, khi máy móc ngày càng có khả năng thực hiện những công việc vốn thuộc về trí tuệ con người, điều gì làm nên ý nghĩa không thể thay thế của việc học? Bởi vậy, tranh luận AI là người thầy của tương lai hay thách thức của nền giáo dục truyền thống thực chất không phải cuộc đối đầu giữa con người và công nghệ, mà là một phép thử đối với chính quan niệm của chúng ta về giáo dục.
+          </p>
+          <p>
+            Trước hết, không thể phủ nhận AI đang mở ra những khả năng chưa từng có trong việc dân chủ hóa và cá nhân hóa hoạt động giáo dục. Trong mô hình giáo dục truyền thống, tri thức thường được truyền tải theo một tiến trình tương đối thống nhất: giáo viên giảng dạy, học sinh tiếp nhận, sau đó vận dụng kiến thức vào bài tập và kiểm tra. Tuy nhiên, mỗi người học lại có tốc độ tiếp thu, năng lực nhận thức và nhu cầu khám phá khác nhau. Một lớp học với hàng chục học sinh khó có thể đáp ứng trọn vẹn những khác biệt ấy. AI mở ra khả năng cá nhân hóa quá trình học tập: giải thích một khái niệm bằng nhiều cách thức, điều chỉnh độ khó của bài tập, phản hồi tức thời về những điểm chưa hiểu và hỗ trợ người học tiếp cận kiến thức theo nhịp độ riêng. Với một học sinh chưa nắm vững kiến thức nền tảng, AI có thể đóng vai trò như một gia sư kiên nhẫn; với người học đã có năng lực nhất định, nó có thể trở thành đối tác gợi mở những hướng nghiên cứu sâu hơn. Đặc biệt, khả năng tiếp cận nguồn tri thức rộng lớn còn góp phần thu hẹp khoảng cách giữa những người học có điều kiện giáo dục khác nhau. Tri thức, vốn từng bị giới hạn phần nào bởi không gian địa lý, điều kiện kinh tế và khả năng tiếp cận nguồn học liệu, nay có cơ hội trở nên phổ quát hơn.
+          </p>
+          <div class="essay-extra" style="display:flex; flex-direction:column; gap:1.05rem;">
+            <p>
+              Không chỉ thay đổi cách học sinh tiếp nhận tri thức, AI còn có khả năng tái cấu trúc vai trò của người thầy. Những công việc mang tính lặp lại như xây dựng câu hỏi, thiết kế học liệu, tổng hợp tài liệu hay hỗ trợ đánh giá ban đầu có thể được công nghệ chia sẻ. Khi được giải phóng khỏi một phần công việc kỹ thuật, giáo viên có thêm thời gian dành cho việc quan sát, đối thoại, hướng dẫn và chăm sóc sự phát triển của từng học sinh. Theo định hướng được UNESCO nhấn mạnh trong tài liệu <em>Guidance for Generative AI in Education and Research</em> (2023), việc ứng dụng AI vào giáo dục cần đặt con người làm trung tâm, bảo đảm công nghệ phục vụ mục tiêu sư phạm thay vì chi phối quá trình học tập. Như vậy, AI không nhất thiết làm suy giảm vai trò của người thầy; trái lại, nó có thể tạo điều kiện để vai trò ấy được tái định nghĩa. Khi việc truyền đạt thông tin không còn là chức năng độc quyền của giáo viên, người thầy có cơ hội tập trung nhiều hơn vào nhiệm vụ quan trọng nhất: dẫn dắt con người hình thành năng lực nhận thức và phát triển nhân cách.
+            </p>
+            <p>
+              Tuy nhiên, chính khả năng cung cấp tri thức nhanh chóng của AI lại đặt giáo dục trước một nghịch lý sâu sắc: khi con người có thể dễ dàng sở hữu câu trả lời, liệu họ có còn đủ kiên nhẫn để đi tìm chân lý? Cần phân biệt giữa việc hoàn thành một nhiệm vụ và việc thực sự học được điều gì đó từ nhiệm vụ ấy. Một học sinh sử dụng AI để giải một bài toán có thể sở hữu ngay đáp án chính xác, nhưng điều đó không đồng nghĩa với việc em đã hiểu bản chất của phép toán, biết cách lựa chọn phương pháp hay có khả năng tự giải quyết một vấn đề tương tự. Một bài văn được AI trau chuốt có thể mạch lạc về cấu trúc, phong phú về dẫn chứng, nhưng chưa chắc phản ánh quá trình suy tư và tiếng nói cá nhân của người viết. Khi kết quả có thể được tạo ra mà không cần trải qua đầy đủ quá trình nhận thức, giáo dục đứng trước nguy cơ đánh đồng năng lực tạo ra sản phẩm với năng lực thực sự của người học.
+            </p>
+            <p>
+              Đáng lo ngại hơn, sự tiện lợi kéo dài có thể dẫn đến một hình thức lệ thuộc nhận thức: con người không chỉ giao cho công nghệ những thao tác cơ học mà còn dần chuyển giao cả quyền suy nghĩ, phán đoán và lựa chọn. Trong quá trình giải quyết một vấn đề, những phút giây lúng túng, những lần thử sai, những mâu thuẫn giữa các cách hiểu không phải là khoảng thời gian vô ích cần được loại bỏ. Đó chính là môi trường để trí tuệ trưởng thành. John Dewey từng nhấn mạnh vai trò của kinh nghiệm và hoạt động trong quá trình học tập; con người không thực sự trưởng thành chỉ bằng cách tiếp nhận những kết luận có sẵn, mà thông qua quá trình hành động, suy nghiệm và điều chỉnh nhận thức. Một học sinh tự mình tìm cách giải quyết bài toán, đối diện với sự bế tắc rồi nhận ra sai lầm sẽ tích lũy được nhiều hơn một đáp án đúng: em học được cách tư duy, khả năng kiên trì và bản lĩnh đối diện với vấn đề. Nếu AI liên tục xóa bỏ những trở ngại ấy bằng cách cung cấp đáp án tức thì, người học có thể đạt được hiệu quả trước mắt nhưng lại đánh mất những trải nghiệm cần thiết để hình thành năng lực lâu dài. Nghịch lý nằm ở chỗ: công nghệ càng giúp con người tiết kiệm công sức trong việc học, con người càng phải ý thức sâu sắc về những nỗ lực không thể bị tiết kiệm nếu muốn thực sự trưởng thành.
+            </p>
+            <p>
+              Từ nguy cơ lệ thuộc nhận thức, một vấn đề căn bản hơn được đặt ra: khi máy móc ngày càng giỏi trả lời, ai sẽ dạy con người cách đặt câu hỏi? Bởi câu hỏi không đơn thuần là phương tiện để tìm kiếm thông tin; nó còn là biểu hiện của trí tò mò, năng lực phản tư và khả năng nhận ra những giới hạn trong nhận thức hiện có. Một người học chỉ biết hỏi AI cách giải một bài toán sẽ khác với người biết truy vấn vì sao phương pháp ấy đúng, trong điều kiện nào nó không còn phù hợp và liệu có cách tiếp cận nào khác hay không. Người thứ nhất sử dụng công nghệ để thay thế suy nghĩ; người thứ hai sử dụng công nghệ để mở rộng suy nghĩ. Sự khác biệt không nằm ở mức độ thông minh của công cụ, mà ở năng lực trí tuệ của chủ thể sử dụng nó. Bởi vậy, trong thời đại AI, giáo dục không thể chỉ hướng đến việc trang bị cho học sinh một kho kiến thức hay kỹ năng sử dụng công cụ, mà phải nuôi dưỡng khả năng nghi vấn, phản biện, kết nối và kiến tạo vấn đề. Một nền giáo dục chỉ dạy con người tìm kiếm câu trả lời sẽ sớm trở nên lạc hậu trước những cỗ máy có khả năng xử lý thông tin vượt trội; một nền giáo dục dạy con người biết đặt câu hỏi, trái lại, sẽ giúp họ luôn giữ được vị thế chủ thể trước sự phát triển của công nghệ.
+            </p>
+            <p>
+              Bên cạnh đó, AI còn đặt ra thách thức đối với tính trung thực học thuật và bản sắc sáng tạo của người học. Nếu một học sinh nộp bài viết do AI tạo ra như sản phẩm tư duy của chính mình, em không chỉ vi phạm một quy tắc đánh giá mà còn làm sai lệch ý nghĩa của hoạt động học tập. Giá trị của một bài luận không chỉ nằm ở kết quả cuối cùng, mà còn ở quá trình người viết lựa chọn vấn đề, tổ chức lập luận, đối thoại với những quan điểm khác biệt và hình thành chính kiến. Một bài viết được tạo ra trong vài giây có thể hoàn chỉnh về hình thức nhưng không thể mặc nhiên chứng minh sự trưởng thành về tư duy. Nghiêm trọng hơn, nếu con người ngày càng quen thuộc với những lập luận có sẵn, những cách diễn đạt được tối ưu hóa và những quan điểm được tổng hợp từ dữ liệu quá khứ, tiếng nói cá nhân có nguy cơ bị hòa tan trong những sản phẩm tưởng như hoàn hảo. Khi ấy, điều bị đe dọa không chỉ là tính trung thực trong học thuật, mà còn là khả năng sáng tạo và quyền được tư duy bằng trải nghiệm riêng của mỗi cá nhân. Bởi sáng tạo không đơn thuần là tạo ra một sản phẩm mới lạ; nó còn là hành trình con người đưa vào thế giới một cách nhìn chưa từng có, được hình thành từ vốn sống, cảm xúc, trải nghiệm và những trăn trở không thể sao chép.
+            </p>
+            <p>
+              Dẫu vậy, sẽ là phiến diện nếu từ những nguy cơ ấy mà xem AI như một mối đe dọa tất yếu và tìm cách loại bỏ nó khỏi môi trường giáo dục. Công nghệ tự thân không quyết định con người sẽ trở nên thông minh hơn hay lệ thuộc hơn; điều đó phụ thuộc vào mục đích và cách thức con người sử dụng nó. Một học sinh dùng AI để yêu cầu phân tích những lỗ hổng trong lập luận của mình, đối chiếu nhiều quan điểm trái chiều hoặc tìm kiếm những hướng nghiên cứu chưa từng nghĩ đến đang thực hiện một hoạt động học tập có giá trị. Ngược lại, một học sinh giao toàn bộ quá trình suy nghĩ cho công cụ chỉ đang tìm kiếm sự thuận tiện. Vì thế, vấn đề không nằm ở việc sử dụng hay không sử dụng AI, mà ở việc con người có đủ năng lực làm chủ công nghệ hay không. AI có thể trở thành phương tiện mở rộng trí tuệ, nhưng cũng có thể trở thành chiếc nạng nhận thức nếu người học đánh mất khả năng tự đứng vững bằng tư duy của mình.
+            </p>
+            <p>
+              Hơn nữa, cần nhận thức rõ những giới hạn căn bản của AI. Nó có thể tạo ra một câu trả lời nghe rất thuyết phục nhưng chứa thông tin sai lệch; có thể tổng hợp nhiều quan điểm nhưng không mặc nhiên bảo đảm sự công bằng trong cách nhìn nhận; có thể mô phỏng sự đồng cảm nhưng không thực sự sống qua những trải nghiệm đau khổ, hạnh phúc hay mất mát của con người. Những kết quả do AI tạo ra chịu ảnh hưởng từ dữ liệu huấn luyện, thuật toán và những thiên lệch có sẵn trong nguồn thông tin. Bởi vậy, khả năng xử lý thông tin không đồng nghĩa với chân lý, sự trôi chảy của ngôn ngữ không đồng nghĩa với chiều sâu tư tưởng, còn khả năng mô phỏng cảm xúc không đồng nghĩa với trải nghiệm nhân sinh. AI có thể hỗ trợ con người nhận diện một vấn đề, nhưng không thể thay con người gánh vác trách nhiệm đạo đức trước những quyết định của mình. Nó có thể đề xuất những phương án giải quyết, nhưng không thể tự mình xác lập hệ giá trị để quyết định phương án nào thực sự đáng lựa chọn. Đây chính là ranh giới giữa năng lực xử lý thông tin và trách nhiệm làm người.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Bài luận Phần II + Infographic Canva AI cạnh nhau -->
+    <section class="section-block reveal">
+      <div class="grid-2" style="grid-template-columns: 1.35fr 0.65fr; align-items:start;">
+        <div class="glass-card">
+          <div class="card-kicker">✦ Phần II · Chiều sâu sư phạm</div>
+          <h3 class="card-heading">Vai trò Người thầy &amp; Quan hệ Hợp tác Giáo dục</h3>
+          <div class="essay-body">
+            <p>
+              Từ giới hạn ấy, vai trò của người thầy càng hiện lên với một ý nghĩa sâu sắc hơn. Nếu trước kia, giáo viên thường được xem là người nắm giữ và truyền đạt tri thức, thì trong thời đại AI, vai trò ấy cần được mở rộng thành người dẫn dắt quá trình hình thành nhân cách và năng lực nhận thức. Một người thầy không chỉ giúp học sinh biết một định lý, mà còn giúp các em hiểu vì sao cần tư duy logic; không chỉ sửa một bài văn, mà còn khơi gợi khả năng nhìn thế giới bằng đôi mắt riêng; không chỉ cung cấp tri thức, mà còn dạy học sinh biết sử dụng tri thức một cách có trách nhiệm. Đặc biệt, giáo dục là một quá trình mang tính quan hệ giữa người với người. Sự khích lệ khi học sinh thất bại, sự nghiêm khắc trước một thái độ thiếu trung thực, khả năng nhận ra một em đang mất phương hướng hay niềm tin mà người thầy trao cho học trò không thể được giản lược thành những phản hồi được lập trình. Người thầy không chỉ dạy con người cách biết nhiều hơn, mà còn góp phần hình thành cách con người đối diện với chính mình và thế giới. Đó là chiều kích nhân văn khiến giáo dục không thể bị thu hẹp thành một quy trình truyền tải và xử lý dữ liệu.
+            </p>
+            <p>
+              Vì vậy, thay vì đặt AI và người thầy vào một cuộc cạnh tranh nhằm xác định ai có thể thay thế ai, giáo dục cần xây dựng một quan hệ hợp tác có giới hạn và nguyên tắc. Điều này đòi hỏi sự thay đổi đồng bộ trong chương trình, phương pháp giảng dạy và cách thức đánh giá. Trước hết, nhà trường cần trang bị cho học sinh năng lực hiểu biết về AI, khả năng kiểm chứng thông tin, nhận diện thiên kiến và sử dụng công nghệ có trách nhiệm. Người học cần được hướng dẫn không chỉ cách đặt câu lệnh mà còn cách chất vấn, đối chiếu và đánh giá những kết quả do AI cung cấp. Đồng thời, hoạt động đánh giá cần chuyển trọng tâm từ sản phẩm cuối cùng sang cả quá trình hình thành sản phẩm: học sinh đã tìm kiếm tài liệu ra sao, lựa chọn lập luận như thế nào, có thể bảo vệ quan điểm của mình trước những phản biện hay không. Những bài kiểm tra trực tiếp, thảo luận, dự án thực tiễn và hoạt động sáng tạo cá nhân cần được kết hợp để xác định năng lực thực chất. Giáo viên cũng cần được tạo điều kiện nâng cao năng lực chuyên môn và khả năng ứng dụng công nghệ, thay vì bị đặt trước yêu cầu phải thích nghi một cách thụ động. Quan trọng hơn cả, giáo dục phải duy trì những không gian học tập nơi con người vẫn tự đọc, tự viết, tự suy nghĩ và đối thoại trực tiếp với nhau. Bởi chỉ khi có nền tảng tri thức và tư duy độc lập, người học mới đủ năng lực sử dụng công nghệ mà không trở thành người lệ thuộc vào nó.
+            </p>
+          </div>
+
+          <div style="margin-top:1.5rem; padding-top:1.3rem; border-top:1px solid rgba(226,197,131,0.24);">
+            <div class="card-kicker">✦ Lời kết · Giá trị Đích thực của Giáo dục</div>
+            <div class="essay-body">
+              <p>
+                Sau cùng, câu hỏi AI là người thầy của tương lai hay thách thức của nền giáo dục truyền thống có lẽ đã đặt ra một sự lựa chọn chưa thực sự đúng. AI có thể là người hỗ trợ xuất sắc trong hành trình khám phá tri thức, nhưng không thể tự mình quyết định mục đích mà hành trình ấy hướng đến. Nó có thể giúp con người đi nhanh hơn, nhưng không thể thay con người xác định mình nên đi về đâu; có thể cung cấp vô số câu trả lời, nhưng không thể sống thay những trăn trở đã làm nên một câu hỏi có ý nghĩa. Sự xuất hiện của AI không khiến giáo dục trở nên ít cần thiết hơn, mà trái lại, buộc giáo dục phải trở về với câu hỏi căn bản nhất: chúng ta muốn đào tạo nên những con người như thế nào? Giá trị đích thực của giáo dục chưa bao giờ chỉ nằm ở việc tạo ra những con người biết nhiều, mà còn ở việc hình thành những con người biết suy nghĩ, biết lựa chọn, biết hoài nghi trước điều chưa chắc chắn và biết chịu trách nhiệm với lựa chọn của mình. Có lẽ, thước đo của một nền giáo dục tiến bộ trong thời đại trí tuệ nhân tạo không phải là nó sử dụng được bao nhiêu công nghệ tiên tiến, mà là sau tất cả những tiến bộ ấy, con người có còn giữ được năng lực tư duy độc lập, khát vọng khám phá và phẩm giá của một chủ thể tự do hay không. Bởi đích đến của giáo dục không phải là tạo ra những con người có thể cạnh tranh với máy móc trong khả năng cung cấp câu trả lời, mà là nuôi dưỡng những con người đủ trí tuệ để đặt câu hỏi, đủ bản lĩnh để lựa chọn và đủ nhân văn để quyết định câu trả lời nào đáng được theo đuổi.
+              </p>
+              <p style="font-size:0.84rem; color:var(--moon-gold); font-style:italic;">
+                (Phần văn bản có sự hỗ trợ của Google Gemini và chỉnh sửa, biên tập từ cá nhân)
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="evidence-figure" style="position:sticky; top:92px;">
+          <img src="assets/images/bai5-infographic.jpg" alt="Infographic tóm tắt 3 lợi ích và 3 thách thức do Canva AI tạo" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">
+            Infographic tóm tắt <strong>3 lợi ích</strong> &amp; <strong>3 thách thức</strong> của AI trong giáo dục hiện đại do <strong>Canva AI</strong> tạo.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="cloud-divider" aria-hidden="true">❖ ✦ ❖</div>
+
+    <!-- 4. Đánh giá & Suy ngẫm (Interactive Accordion) -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">Đánh giá &amp; Suy ngẫm về quy trình sáng tạo cùng AI</h2>
+      </div>
+      <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:1.1rem;">
+        Bấm vào từng mục bên dưới để mở rộng phân tích chi tiết:
+      </p>
+
+      <div class="accordion-item open">
+        <button class="accordion-trigger" type="button">
+          <span>1. Những phần AI làm tốt và những phần còn hạn chế</span>
+          <span class="accordion-icon">▾</span>
+        </button>
+        <div class="accordion-panel" style="max-height:520px;">
+          <div class="accordion-content">
+            <p><strong>Ưu điểm:</strong> AI cung cấp nhiều ý tưởng cho con người. Trong giai đoạn lên ý tưởng (brainstorming) và tạo bản nháp đầu tiên, AI giúp tăng tốc độ làm việc lên gấp nhiều lần. Nó cũng làm xuất sắc việc tổng hợp thông tin, tạo bố cục thiết kế thô và biến văn bản mô tả thành hình ảnh trực quan sinh động chỉ trong vài giây.</p>
+            <p><strong>Hạn chế:</strong> AI thiếu sự thấu cảm và trải nghiệm sống của con người. Các bài viết của AI thiếu đi tính kể chuyện dựa trên cảm xúc thật. Hình ảnh do AI tạo ra, dù đẹp, nhưng thường mang một dấu ấn khá vô hồn và đôi khi mắc lỗi logic vật lý. Cuối cùng, AI không có khả năng tự đánh giá tính thẩm mỹ cuối cùng của một thiết kế đồ họa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>2. Cách AI thay đổi quy trình sáng tạo</span>
+          <span class="accordion-icon">▾</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-content">
+            <p>Trước đây, quy trình sáng tạo của tôi đi theo đường thẳng: <strong>Tìm hiểu → Nghĩ ý tưởng → Tự tạo nội dung (viết/vẽ/thiết kế) → Chỉnh sửa</strong>. Quá trình này tốn nhiều công sức nhất ở bước “Tự tạo nội dung”.</p>
+            <p>Hiện nay, với sự xuất hiện của AI, quy trình đã chuyển dịch thành: <strong>Nghĩ định hướng → Viết Prompt → AI tạo bản nháp → Lọc/Tuyển chọn (Curation) → Tinh chỉnh &amp; Thổi hồn (Refine &amp; Humanize)</strong>. Tôi chuyển vai trò từ “người thợ thủ công” (tự viết từng chữ, vẽ từng nét) sang vai trò của một <strong>“tổng biên tập” hoặc “đạo diễn”</strong> — đưa ra định hướng, đánh giá chất lượng và lắp ghép các khối nội dung để kiến tạo ý nghĩa.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" type="button">
+          <span>3. Các vấn đề đạo đức cần cân nhắc (Ethical Considerations)</span>
+          <span class="accordion-icon">▾</span>
+        </button>
+        <div class="accordion-panel">
+          <div class="accordion-content">
+            <p><strong>Bản quyền và đạo văn:</strong> Khi Gemini tổng hợp thông tin, nó lấy từ nguồn dữ liệu khổng lồ nhưng không trích dẫn cụ thể. Tương tự, các mô hình tạo ảnh học từ tranh ảnh của các nghệ sĩ thật. Cần có sự minh bạch rõ ràng (như việc tôi khai báo trong bài báo cáo này) về việc sản phẩm có sự can thiệp của AI.</p>
+            <p><strong>Tính thiên vị (Bias):</strong> Khi yêu cầu AI vẽ “giáo viên và học sinh”, mô hình có xu hướng hiển thị một số nhóm chủng tộc hoặc phong cách nhất định dựa trên dữ liệu huấn luyện. Người sáng tạo cần chủ động viết prompt để đảm bảo tính đa dạng và bao hàm (diversity &amp; inclusion).</p>
+            <p><strong>Ảo giác AI (Hallucination):</strong> AI tạo văn bản đôi khi đưa ra những lập luận nghe rất thuyết phục nhưng thực tế lại sai sự thật. Trách nhiệm kiểm chứng sự thật hoàn toàn thuộc về con người sáng tạo cuối cùng, không thể đổ lỗi cho công cụ — tác giả phải chịu trách nhiệm cho thông điệp mình đưa ra.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-pager reveal">
+      <a class="btn btn-outline" data-page="bai-4" href="bai-4.html">← Bài 4: Hợp tác trực tuyến</a>
+      <a class="btn btn-outline" data-page="du-an" href="du-an.html">Trang Dự án</a>
+      <a class="btn btn-primary" data-page="bai-6" href="bai-6.html">Tiếp theo: Bài 6 →</a>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>Môn học:</strong> Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo &nbsp;|&nbsp; <strong>Năm học:</strong> 2026 – 2027</p>
+      <p style="margin-top:0.35rem;">Sinh viên: <strong>ĐINH THỊ THẢO LINH</strong> &nbsp;·&nbsp; MSSV: <strong>25032783</strong> &nbsp;·&nbsp; Email: <a href="mailto:25032783@vnu.edu.vn" style="color:var(--moon-gold); text-decoration:none;">25032783@vnu.edu.vn</a></p>
+      <p class="footer-ai-note">✦ <span>Minh bạch cộng tác AI:</span> Bài tập Portfolio này có sự giúp đỡ, cộng tác của <span>Gemini</span> và <span>Antigravity</span> trong quá trình thiết kế và triển khai hình thức trình bày (toàn bộ nội dung học thuật và minh chứng do sinh viên tự biên soạn, kiểm chứng và chịu trách nhiệm).</p>
+    </footer>
+  </main>
+
+  <div class="audio-dock">
+    <button id="audio-toggle-btn" class="audio-btn is-on" type="button">
+      <span class="audio-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="audio-toggle-label">Âm thanh: Bật</span>
+    </button>
+    <button id="audio-melody-btn" class="audio-btn" type="button">♪ Khúc Nguyệt Cầm</button>
+  </div>
+
+  <script src="scripts/config.js"></script>
+  <script src="scripts/effects.js"></script>
+</body>
+</html>

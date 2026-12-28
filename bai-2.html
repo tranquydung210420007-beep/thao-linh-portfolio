@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 2: Tìm kiếm và đánh giá thông tin — Digital Portfolio Đinh Thị Thảo Linh</title>
+  <link rel="stylesheet" href="styles/theme.css" />
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <canvas id="gold-dust-canvas" aria-hidden="true"></canvas>
+
+  <div class="ambient-clouds" aria-hidden="true">
+    <svg class="cloud-svg cloud-top-left" viewBox="0 0 360 180">
+      <path stroke-width="1.35" d="M24 128c-12-2-20-13-16-25 4-11 16-16 28-14 6-18 27-29 46-22 10-24 38-36 62-26 16 7 25 22 26 38 15-8 35-4 45 10 9 12 7 30-5 40 16 3 27 16 25 30-2 15-17 24-35 21H48c-13 0-24-8-24-22z"/>
+    </svg>
+    <svg class="cloud-svg cloud-mid-right" viewBox="0 0 420 220">
+      <path stroke-width="1.35" d="M40 156c-18-6-26-26-16-42 8-14 26-20 42-15 11-26 42-38 69-28 15-26 49-38 78-24 22 10 34 33 31 56 22-12 52-6 66 15 12 18 8 42-8 55 18 4 30 18 28 34-3 18-22 27-44 24H66c-14 0-26-11-26-25z"/>
+    </svg>
+  </div>
+
+  <nav class="site-nav" aria-label="Điều hướng chính">
+    <div class="site-nav-inner">
+      <a class="nav-brand" data-page="home" href="index.html">
+        <span class="nav-brand-seal">TL</span>
+        <span class="nav-brand-text">
+          <span class="nav-brand-name">Đinh Thị Thảo Linh</span>
+          <span class="nav-brand-sub">Digital Portfolio · K70VH-B</span>
+        </span>
+      </a>
+      <button class="nav-toggle" aria-label="Mở menu">☰</button>
+      <ul class="nav-links">
+        <li><a data-page="home" href="index.html">✿ Giới thiệu</a></li>
+        <li class="nav-dropdown">
+          <a class="active" data-page="du-an" href="du-an.html">◈ Dự án (6 bài) ▾</a>
+          <div class="nav-dropdown-menu">
+            <a data-page="du-an" href="du-an.html">✦ Tổng quan 6 bài tập</a>
+            <a data-page="bai-1" href="bai-1.html">01 · Quản lý tệp và thư mục</a>
+            <a class="active" data-page="bai-2" href="bai-2.html">02 · Tìm kiếm &amp; đánh giá thông tin</a>
+            <a data-page="bai-3" href="bai-3.html">03 · Viết Prompt hiệu quả</a>
+            <a data-page="bai-4" href="bai-4.html">04 · Hợp tác trực tuyến</a>
+            <a data-page="bai-5" href="bai-5.html">05 · Sáng tạo nội dung với AI</a>
+            <a data-page="bai-6" href="bai-6.html">06 · AI có trách nhiệm</a>
+          </div>
+        </li>
+        <li><a data-page="tong-ket" href="tong-ket.html">✦ Tổng kết</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="page-wrapper">
+    <div class="breadcrumb-bar">
+      <a data-page="home" href="index.html">Giới thiệu</a>
+      <span class="breadcrumb-sep">/</span>
+      <a data-page="du-an" href="du-an.html">Dự án</a>
+      <span class="breadcrumb-sep">/</span>
+      <span>Bài 2: Tìm kiếm và đánh giá thông tin</span>
+    </div>
+
+    <section class="page-hero">
+      <span class="corner-ornament corner-tl"></span>
+      <span class="corner-ornament corner-tr"></span>
+      <span class="corner-ornament corner-bl"></span>
+      <span class="corner-ornament corner-br"></span>
+      <div class="page-hero-content">
+        <div class="hero-eyebrow">✦ Chương 2 · Mục 2.4 · Công nghệ số &amp; AI ✦</div>
+        <h1>Bài 2: Tìm kiếm và đánh giá thông tin</h1>
+        <p>Kỹ năng tra cứu, kiểm chứng và đánh giá độ tin cậy của nguồn học thuật số</p>
+      </div>
+      <div class="seal-stamp seal-stamp--lg">
+        <span class="seal-stamp-top">MỤC 2.4</span>
+        <span class="seal-stamp-main">BÀI<br/>02</span>
+      </div>
+    </section>
+
+    <!-- 1. Đề tài & Mục tiêu -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h2 class="section-title">Đề tài nghiên cứu &amp; Mục tiêu bài tập</h2>
+      </div>
+      <div class="grid-2" style="align-items:center;">
+        <figure class="evidence-figure">
+          <img src="assets/images/bai2-cover.jpg" alt="Poster chủ đề nghiên cứu tiểu thuyết Kitchen của Banana Yoshimoto" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">
+            Hồ sơ đọc số 01: Mất mát và hành trình chữa lành trong tiểu thuyết <em>Kitchen</em> (Banana Yoshimoto)
+          </figcaption>
+        </figure>
+
+        <div class="glass-card">
+          <div class="card-kicker">✦ Chủ đề tra cứu học thuật</div>
+          <h3 class="card-heading">Mất mát, tang chế và khả năng tái thiết đời sống trong tiểu thuyết <em>Kitchen</em> của Banana Yoshimoto</h3>
+          <ul class="styled-list">
+            <li>Xác định các nguồn học thuật phù hợp để nghiên cứu <em>Kitchen</em>.</li>
+            <li>Đánh giá độ tin cậy của tối thiểu 10 tài liệu theo tác giả, cơ quan xuất bản, phương pháp nghiên cứu, hệ thống trích dẫn và tính cập nhật.</li>
+            <li>Đối chiếu các cách tiếp cận như không gian văn học, ký ức, tang chế, ẩm thực và quan hệ chăm sóc.</li>
+            <li>Xây dựng bảng tổng hợp nguồn và danh mục tài liệu tham khảo theo chuẩn Harvard.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2.1. Bộ toán tử tìm kiếm nâng cao tương tác -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h2 class="section-title">Chiến lược tìm kiếm học thuật bằng toán tử nâng cao</h2>
+      </div>
+
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <div class="card-kicker">2.1 · 6 Chuỗi toán tử nâng cao đã thực nghiệm (Nhấn sao chép để thử trực tiếp)</div>
+        <p style="color:var(--text-secondary); font-size:0.92rem; margin-bottom:1.25rem;">
+          Kết hợp linh hoạt trên 5 nhóm toán tử nâng cao (<code>"..."</code>, <code>AND</code>, <code>OR</code>, <code>site:</code>, <code>intitle:</code>) trên đa nền tảng: Google Scholar, OhioLINK, CiNii Research &amp; J-STAGE.
+        </p>
+
+        <div class="grid-2">
+          <div class="query-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="chip">Google Scholar</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-query='"Banana Yoshimoto" AND "Kitchen" AND ("space" OR "healing" OR "grief")'>Sao chép</button>
+            </div>
+            <div class="query-code">
+              <span class="op-quote">"Banana Yoshimoto"</span> <span class="op-bool">AND</span> <span class="op-quote">"Kitchen"</span> <span class="op-bool">AND</span> (<span class="op-quote">"space"</span> <span class="op-bool">OR</span> <span class="op-quote">"healing"</span> <span class="op-bool">OR</span> <span class="op-quote">"grief"</span>)
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary);"><strong>Mục tiêu:</strong> Tìm nghiên cứu trực tiếp về không gian bếp &amp; chữa lành trong <em>Kitchen</em>.<br/><strong>Kết quả tiêu biểu:</strong> Preechanarit (2018); Singha (2026).</p>
+          </div>
+
+          <div class="query-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="chip">Google Scholar</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-query='("Yoshimoto Banana" OR "Banana Yoshimoto") AND ("nostalgia" AND "trauma")'>Sao chép</button>
+            </div>
+            <div class="query-code">
+              (<span class="op-quote">"Yoshimoto Banana"</span> <span class="op-bool">OR</span> <span class="op-quote">"Banana Yoshimoto"</span>) <span class="op-bool">AND</span> (<span class="op-quote">"nostalgia"</span> <span class="op-bool">AND</span> <span class="op-quote">"trauma"</span>)
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary);"><strong>Mục tiêu:</strong> Mở rộng góc nhìn về ký ức, hoài niệm &amp; sang chấn.<br/><strong>Kết quả tiêu biểu:</strong> De Pieri (2018).</p>
+          </div>
+
+          <div class="query-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="chip">Google · OhioLINK</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-query='"Yoshimoto Banana" AND "nostalgia" site:ohiolink.edu'>Sao chép</button>
+            </div>
+            <div class="query-code">
+              <span class="op-quote">"Yoshimoto Banana"</span> <span class="op-bool">AND</span> <span class="op-quote">"nostalgia"</span> <span class="op-spec">site:ohiolink.edu</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary);"><strong>Mục tiêu:</strong> Tìm luận văn chuyên sâu từ kho lưu trữ đại học.<br/><strong>Kết quả tiêu biểu:</strong> Leader-Hastorun (2006).</p>
+          </div>
+
+          <div class="query-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="chip">CiNii Research · J-STAGE</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-query='"吉本ばなな" AND "キッチン" AND ("生の回復" OR "喪失")'>Sao chép</button>
+            </div>
+            <div class="query-code">
+              <span class="op-quote">"吉本ばなな"</span> <span class="op-bool">AND</span> <span class="op-quote">"キッチン"</span> <span class="op-bool">AND</span> (<span class="op-quote">"生の回復"</span> <span class="op-bool">OR</span> <span class="op-quote">"喪失"</span>)
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary);"><strong>Mục tiêu:</strong> Truy xuất nghiên cứu gốc bằng tiếng Nhật.<br/><strong>Kết quả tiêu biểu:</strong> Yamada (1996).</p>
+          </div>
+
+          <div class="query-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="chip">Google Scholar</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-query='intitle:"Kitchen" AND "Yoshimoto" AND ("narrative" OR "self-construction" OR "stylistique")'>Sao chép</button>
+            </div>
+            <div class="query-code">
+              <span class="op-spec">intitle:</span><span class="op-quote">"Kitchen"</span> <span class="op-bool">AND</span> <span class="op-quote">"Yoshimoto"</span> <span class="op-bool">AND</span> (<span class="op-quote">"narrative"</span> <span class="op-bool">OR</span> <span class="op-quote">"self-construction"</span> <span class="op-bool">OR</span> <span class="op-quote">"stylistique"</span>)
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary);"><strong>Mục tiêu:</strong> Tìm phân tích hình thức tự sự, phong cách &amp; bản sắc.<br/><strong>Kết quả tiêu biểu:</strong> Hang et al. (2022); Peng (2024); Dia (2020).</p>
+          </div>
+
+          <div class="query-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+              <span class="chip">Google Scholar</span>
+              <button class="btn btn-outline btn-sm" type="button" data-copy-query='"Japanese" AND "kitchen" AND ("domestic" OR "space") AND "gender"'>Sao chép</button>
+            </div>
+            <div class="query-code">
+              <span class="op-quote">"Japanese"</span> <span class="op-bool">AND</span> <span class="op-quote">"kitchen"</span> <span class="op-bool">AND</span> (<span class="op-quote">"domestic"</span> <span class="op-bool">OR</span> <span class="op-quote">"space"</span>) <span class="op-bool">AND</span> <span class="op-quote">"gender"</span>
+            </div>
+            <p style="font-size:0.84rem; color:var(--text-secondary);"><strong>Mục tiêu:</strong> Xây dựng khung lý thuyết về không gian bếp Nhật Bản.<br/><strong>Kết quả tiêu biểu:</strong> Buckley (1996).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minh họa bảng toán tử & ảnh chụp màn hình Scholar + CiNii -->
+      <figure class="evidence-figure" style="margin-bottom:1.4rem;">
+        <img src="assets/images/bai2-operators-table.jpg" alt="Bảng tổng hợp chiến lược tìm kiếm học thuật bằng toán tử nâng cao" />
+        <span class="evidence-zoom-badge">⤢ Phóng to</span>
+        <figcaption class="evidence-caption">
+          Bảng hệ thống hóa chiến lược tìm kiếm thông tin học thuật sử dụng các toán tử nâng cao
+        </figcaption>
+      </figure>
+
+      <div class="grid-2">
+        <figure class="evidence-figure">
+          <img src="assets/images/bai2-scholar.jpg" alt="Kết quả tìm kiếm toán tử Banana trên Google Scholar" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">Kết quả tìm kiếm toán tử “Banana” trên Google Scholar</figcaption>
+        </figure>
+        <figure class="evidence-figure">
+          <img src="assets/images/bai2-cinii.jpg" alt="Kết quả tìm kiếm 吉本ばなな trên CiNii Research" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">Kết quả tìm kiếm 吉本ばなな trên CiNii Research</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="cloud-divider" aria-hidden="true">❖ ✦ ❖</div>
+
+    <!-- 2.2. Bảng đánh giá nguồn tin học thuật -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h2 class="section-title">Bảng đánh giá nguồn tin học thuật (Thang A – B – C)</h2>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.4rem;">
+        <div class="glass-card tilt-card">
+          <div class="grade-badge">A</div>
+          <h3 class="card-heading">Độ tin cậy cao</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Thông tin thư mục rõ, nguồn xuất bản có thể kiểm tra, phù hợp trực tiếp với đề tài nghiên cứu.
+          </p>
+        </div>
+        <div class="glass-card tilt-card">
+          <div class="grade-badge">B</div>
+          <h3 class="card-heading">Độ tin cậy khá</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Có giá trị nghiên cứu nhưng còn hạn chế về phạm vi, khả năng kiểm chứng hoặc tính trực tiếp.
+          </p>
+        </div>
+        <div class="glass-card tilt-card">
+          <div class="grade-badge">C</div>
+          <h3 class="card-heading">Nguồn bổ trợ</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Chủ yếu phục vụ tra cứu, đối chiếu hoặc hình thành giả thuyết, chưa đủ sức làm căn cứ chính.
+          </p>
+        </div>
+      </div>
+
+      <p style="font-size:0.86rem; color:var(--text-muted); font-style:italic; margin-bottom:1.1rem;">
+        * Lưu ý học thuật: Các mức này là đánh giá ban đầu dựa trên thông tin công khai, không phải kết quả kiểm định chất lượng chính thức của tạp chí.
+      </p>
+
+      <figure class="evidence-figure">
+        <img src="assets/images/bai2-eval-table.jpg" alt="Bảng đánh giá chi tiết các nguồn tài liệu học thuật cho đề tài Kitchen" />
+        <span class="evidence-zoom-badge">⤢ Phóng to để đọc rõ bảng</span>
+        <figcaption class="evidence-caption">
+          Bảng đánh giá chi tiết nguồn tài liệu học thuật theo tác giả, cơ quan xuất bản, phương pháp, trích dẫn và mức độ tin cậy (A/B/C)
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. Hướng triển khai & Tổng hợp phân tích -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h2 class="section-title">Ba hướng triển khai &amp; Tổng hợp chiến lược đánh giá</h2>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:1.4rem;">
+        <article class="glass-card tilt-card">
+          <div class="card-kicker">Hướng 01</div>
+          <h3 class="card-heading">Không gian căn bếp &amp; mất mát</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Các nghiên cứu của <strong>Preechanarit</strong> và <strong>Buckley</strong> giúp xem xét căn bếp vượt ra ngoài chức năng sinh hoạt thông thường, trở thành không gian gắn với ký ức, gia đình và cảm giác thuộc về.
+          </p>
+        </article>
+        <article class="glass-card tilt-card">
+          <div class="card-kicker">Hướng 02</div>
+          <h3 class="card-heading">Quan hệ mới &amp; tái lập đời sống</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Nghiên cứu của <strong>Yamada</strong> và <strong>Peng Yating</strong> gợi ý cách khảo sát vai trò của các mối quan hệ trong quá trình nhân vật tìm lại vị trí của mình sau biến cố.
+          </p>
+        </article>
+        <article class="glass-card tilt-card">
+          <div class="card-kicker">Hướng 03</div>
+          <h3 class="card-heading">Ký ức, hoài niệm &amp; hồi phục</h3>
+          <p style="font-size:0.9rem; color:var(--text-secondary);">
+            Nghiên cứu của <strong>De Pieri</strong> về <em>Sweet Hereafter</em> cung cấp hướng đối chiếu về vai trò hoài niệm trong sáng tác Yoshimoto. Tuy nhiên, vì đối tượng là tác phẩm khác, luận điểm chỉ dùng mở rộng câu hỏi nghiên cứu, không xem như bằng chứng trực tiếp về <em>Kitchen</em>.
+          </p>
+        </article>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-kicker">✦ Đúc kết phương pháp nghiên cứu</div>
+        <p style="color:var(--text-secondary); font-size:0.94rem; margin-bottom:0.85rem;">
+          Việc khảo sát các tài liệu cho thấy <em>Kitchen</em> có thể được tiếp cận từ nhiều hướng nghiên cứu, đặc biệt là không gian văn học, ký ức, tang chế, quan hệ chăm sóc và sự tái thiết bản sắc. Việc kết hợp bài báo khoa học, văn bản văn học sơ cấp, luận văn đại học và cơ sở dữ liệu học thuật giúp tăng khả năng đối chiếu và kiểm tra thông tin.
+        </p>
+        <p style="color:var(--text-secondary); font-size:0.94rem;">
+          Độ tin cậy của tài liệu cần được đánh giá đồng thời qua tác giả, cơ quan xuất bản, phương pháp nghiên cứu, trích dẫn và tính cập nhật. Không tiêu chí riêng lẻ nào đủ để bảo đảm chất lượng của một nguồn. Với đề tài này, cách làm phù hợp là sử dụng nghiên cứu thứ cấp để xây dựng khung phân tích, sau đó kiểm tra các luận điểm bằng việc đọc gần văn bản <em>Kitchen</em> — tránh biến “chữa lành” thành một nhãn khái quát, đồng thời làm rõ những phương thức nghệ thuật mà Yoshimoto sử dụng để biểu đạt quá trình nhân vật sống cùng mất mát.
+        </p>
+      </div>
+    </section>
+
+    <div class="page-pager reveal">
+      <a class="btn btn-outline" data-page="bai-1" href="bai-1.html">← Bài 1: Quản lý tệp</a>
+      <a class="btn btn-outline" data-page="du-an" href="du-an.html">Trang Dự án</a>
+      <a class="btn btn-primary" data-page="bai-3" href="bai-3.html">Tiếp theo: Bài 3 →</a>
+    </div>
+
+    <footer class="site-footer">
+      <p><strong>Môn học:</strong> Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo &nbsp;|&nbsp; <strong>Năm học:</strong> 2026 – 2027</p>
+      <p style="margin-top:0.35rem;">Sinh viên: <strong>ĐINH THỊ THẢO LINH</strong> &nbsp;·&nbsp; MSSV: <strong>25032783</strong> &nbsp;·&nbsp; Email: <a href="mailto:25032783@vnu.edu.vn" style="color:var(--moon-gold); text-decoration:none;">25032783@vnu.edu.vn</a></p>
+      <p class="footer-ai-note">✦ <span>Minh bạch cộng tác AI:</span> Bài tập Portfolio này có sự giúp đỡ, cộng tác của <span>Gemini</span> và <span>Antigravity</span> trong quá trình thiết kế và triển khai hình thức trình bày (toàn bộ nội dung học thuật và minh chứng do sinh viên tự biên soạn, kiểm chứng và chịu trách nhiệm).</p>
+    </footer>
+  </main>
+
+  <div class="audio-dock">
+    <button id="audio-toggle-btn" class="audio-btn is-on" type="button">
+      <span class="audio-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span id="audio-toggle-label">Âm thanh: Bật</span>
+    </button>
+    <button id="audio-melody-btn" class="audio-btn" type="button">♪ Khúc Nguyệt Cầm</button>
+  </div>
+
+  <script src="scripts/config.js"></script>
+  <script src="scripts/effects.js"></script>
+</body>
+</html>
