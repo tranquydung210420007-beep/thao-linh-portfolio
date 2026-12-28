@@ -60,18 +60,14 @@
       const key = el.getAttribute('data-page');
       const info = cfg.pages[key];
       if (!info) return;
-      const destUrl = (isEmbedded && cfg.googleSitesBase)
-        ? (cfg.googleSitesBase + info.gsPath)
-        : info.local;
 
+      // Always navigate within the same GitHub Pages origin so Google Sites'
+      // sandboxed iframe (which blocks allow-top-navigation) transitions smoothly
+      // with our silk veil and never gets blocked or stuck!
+      const destUrl = info.local;
       el.setAttribute('href', destUrl);
-      if (isEmbedded && cfg.googleSitesBase) {
-        el.setAttribute('target', '_top');
-      } else {
-        el.removeAttribute('target');
-      }
+      el.removeAttribute('target');
 
-      // Smooth silk veil + gentle transition chime on click
       el.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
@@ -79,18 +75,15 @@
         if (transitionVeil) {
           transitionVeil.classList.remove('is-hidden');
           transitionVeil.classList.add('is-entering');
+          // Safety auto-hide in case navigation is cancelled
+          setTimeout(() => {
+            transitionVeil.classList.remove('is-entering');
+            transitionVeil.classList.add('is-hidden');
+          }, 1800);
         }
         setTimeout(() => {
-          if (isEmbedded && cfg.googleSitesBase) {
-            try {
-              window.top.location.href = destUrl;
-            } catch (_) {
-              window.open(destUrl, '_top');
-            }
-          } else {
-            window.location.href = destUrl;
-          }
-        }, 290);
+          window.location.assign(destUrl);
+        }, 230);
       });
     });
   }
