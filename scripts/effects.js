@@ -56,34 +56,41 @@
   function wirePortfolioLinks() {
     const cfg = window.PORTFOLIO_CONFIG;
     if (!cfg) return;
+    const baseDir = window.location.href.replace(/[^/]*(\?.*)?(#.*)?$/, '');
+
     document.querySelectorAll('[data-page]').forEach((el) => {
       const key = el.getAttribute('data-page');
       const info = cfg.pages[key];
       if (!info) return;
 
-      // Always navigate within the same GitHub Pages origin so Google Sites'
-      // sandboxed iframe (which blocks allow-top-navigation) transitions smoothly
-      // with our silk veil and never gets blocked or stuck!
-      const destUrl = info.local;
+      // Resolve full URL on the current origin (works identically on localhost & GitHub Pages inside Google Sites iframe)
+      const destUrl = baseDir + info.local;
       el.setAttribute('href', destUrl);
       el.removeAttribute('target');
 
       el.addEventListener('click', (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
         DanNguyetAudio.playTransitionChime();
+
+        // Inside Google Sites iframe: let the native <a href> navigate immediately
+        // without preventDefault() or a blocking veil so it can NEVER get blocked or stuck!
+        if (isEmbedded) {
+          return;
+        }
+
+        // Standalone (local / direct GitHub Pages): play smooth silk curtain before navigating
+        e.preventDefault();
         if (transitionVeil) {
           transitionVeil.classList.remove('is-hidden');
           transitionVeil.classList.add('is-entering');
-          // Safety auto-hide in case navigation is cancelled
           setTimeout(() => {
             transitionVeil.classList.remove('is-entering');
             transitionVeil.classList.add('is-hidden');
-          }, 1800);
+          }, 1200);
         }
         setTimeout(() => {
           window.location.assign(destUrl);
-        }, 230);
+        }, 210);
       });
     });
   }
