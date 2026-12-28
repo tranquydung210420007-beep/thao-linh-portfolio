@@ -5,7 +5,7 @@
    mở đúng trang Google Sites đích bằng target="_top".
    ========================================================================== */
 window.PORTFOLIO_CONFIG = {
-  googleSitesBase: 'https://sites.google.com/view/digitalportfolio-inhththolinh',
+  googleSitesBase: 'https://sites.google.com/view/portfolio-dinh-thi-thao-linh',
   pages: {
     home: {
       local: 'index.html',
