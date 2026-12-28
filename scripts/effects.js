@@ -312,45 +312,146 @@
       { f: NOTE.A4, grace: NOTE.B4 }
     ];
 
-    // Full poetic ~14s Đàn Nguyệt recital piece ("Khúc Nguyệt Cầm Lưu Thủy")
-    const FULL_RECITAL = [
-      // Phrase 1: Khởi khúc nhẹ nhàng
-      { t: 0,    f: NOTE.D4, dur: 1.9, vol: 0.22, bass: NOTE.A3, str: 0 },
-      { t: 420,  f: NOTE.E4, dur: 1.4, vol: 0.18, str: 0 },
-      { t: 740,  f: NOTE.G4, dur: 1.8, vol: 0.23, grace: NOTE.A4, str: 1 },
-      { t: 1260, f: NOTE.A4, dur: 2.1, vol: 0.24, bass: NOTE.D4, bend: true, str: 1 },
-      { t: 1920, f: NOTE.B4, dur: 1.4, vol: 0.20, str: 1 },
-      { t: 2260, f: NOTE.A4, dur: 1.5, vol: 0.19, str: 0 },
-      { t: 2620, f: NOTE.G4, dur: 2.2, vol: 0.23, bass: NOTE.D4, str: 0 },
-
-      // Phrase 2: Ngân vang lên cao (Ánh trăng trên mặt đàn)
-      { t: 3420, f: NOTE.A4, dur: 1.4, vol: 0.20, str: 0 },
-      { t: 3760, f: NOTE.B4, dur: 1.4, vol: 0.22, str: 1 },
-      { t: 4100, f: NOTE.D5, dur: 2.2, vol: 0.26, bass: NOTE.G4, grace: NOTE.E5, bend: true, str: 1 },
-      { t: 4860, f: NOTE.E5, dur: 1.6, vol: 0.23, str: 1 },
-      { t: 5280, f: NOTE.D5, dur: 1.5, vol: 0.21, str: 1 },
-      { t: 5640, f: NOTE.B4, dur: 1.6, vol: 0.21, grace: NOTE.A4, str: 0 },
-      { t: 6100, f: NOTE.A4, dur: 2.4, vol: 0.24, bass: NOTE.D4, bend: true, str: 0 },
-
-      // Phrase 3: Luyến láy sâu lắng
-      { t: 7020, f: NOTE.E5, dur: 1.5, vol: 0.22, str: 1 },
-      { t: 7380, f: NOTE.G5, dur: 2.0, vol: 0.23, bass: NOTE.G4, str: 1 },
-      { t: 7940, f: NOTE.E5, dur: 1.4, vol: 0.20, str: 1 },
-      { t: 8280, f: NOTE.D5, dur: 1.6, vol: 0.22, grace: NOTE.B4, str: 0 },
-      { t: 8740, f: NOTE.B4, dur: 1.4, vol: 0.19, str: 0 },
-      { t: 9080, f: NOTE.A4, dur: 1.7, vol: 0.21, bass: NOTE.D4, str: 0 },
-      { t: 9560, f: NOTE.G4, dur: 1.5, vol: 0.19, grace: NOTE.E4, str: 0 },
-
-      // Phrase 4: Vĩ thanh lắng đọng
-      { t: 10180, f: NOTE.E4, dur: 1.5, vol: 0.19, str: 0 },
-      { t: 10580, f: NOTE.G4, dur: 1.6, vol: 0.21, str: 1 },
-      { t: 11020, f: NOTE.A4, dur: 1.8, vol: 0.22, grace: NOTE.B4, str: 1 },
-      { t: 11620, f: NOTE.G4, dur: 1.5, vol: 0.19, str: 0 },
-      { t: 12060, f: NOTE.E4, dur: 1.6, vol: 0.18, str: 0 },
-      { t: 12540, f: NOTE.D4, dur: 3.0, vol: 0.25, bass: NOTE.A3, bend: true, str: 0 },
-      { t: 12880, f: NOTE.D5, dur: 2.8, vol: 0.16, str: 1 }
+    // 5 Gentle, Soothing Cổ Phong Đàn Nguyệt Melodies
+    const TRACKS = [
+      {
+        id: 'luu-thuy',
+        title: 'Nguyệt Cầm Lưu Thủy',
+        mood: 'Uyển chuyển, thanh thoát dưới trăng',
+        durationMs: 15200,
+        notes: [
+          { t: 0,     f: NOTE.D4, dur: 2.0, vol: 0.19, bass: NOTE.A3, str: 0 },
+          { t: 480,   f: NOTE.E4, dur: 1.5, vol: 0.15, str: 0 },
+          { t: 840,   f: NOTE.G4, dur: 1.9, vol: 0.19, grace: NOTE.A4, str: 1 },
+          { t: 1420,  f: NOTE.A4, dur: 2.2, vol: 0.20, bass: NOTE.D4, bend: true, str: 1 },
+          { t: 2140,  f: NOTE.B4, dur: 1.5, vol: 0.17, str: 1 },
+          { t: 2540,  f: NOTE.A4, dur: 1.6, vol: 0.16, str: 0 },
+          { t: 2960,  f: NOTE.G4, dur: 2.3, vol: 0.19, bass: NOTE.D4, str: 0 },
+          { t: 3820,  f: NOTE.A4, dur: 1.5, vol: 0.17, str: 0 },
+          { t: 4220,  f: NOTE.B4, dur: 1.5, vol: 0.18, str: 1 },
+          { t: 4620,  f: NOTE.D5, dur: 2.4, vol: 0.21, bass: NOTE.G4, grace: NOTE.E5, bend: true, str: 1 },
+          { t: 5480,  f: NOTE.E5, dur: 1.7, vol: 0.18, str: 1 },
+          { t: 5980,  f: NOTE.D5, dur: 1.6, vol: 0.17, str: 1 },
+          { t: 6420,  f: NOTE.B4, dur: 1.7, vol: 0.17, grace: NOTE.A4, str: 0 },
+          { t: 6960,  f: NOTE.A4, dur: 2.5, vol: 0.20, bass: NOTE.D4, bend: true, str: 0 },
+          { t: 7980,  f: NOTE.E5, dur: 1.6, vol: 0.18, str: 1 },
+          { t: 8460,  f: NOTE.D5, dur: 1.8, vol: 0.18, bass: NOTE.G4, str: 1 },
+          { t: 9120,  f: NOTE.B4, dur: 1.6, vol: 0.16, str: 0 },
+          { t: 9580,  f: NOTE.A4, dur: 1.9, vol: 0.18, bass: NOTE.D4, str: 0 },
+          { t: 10220, f: NOTE.G4, dur: 1.7, vol: 0.16, grace: NOTE.E4, str: 0 },
+          { t: 10940, f: NOTE.E4, dur: 1.7, vol: 0.15, str: 0 },
+          { t: 11460, f: NOTE.G4, dur: 1.8, vol: 0.17, str: 1 },
+          { t: 12040, f: NOTE.A4, dur: 2.0, vol: 0.18, grace: NOTE.B4, str: 1 },
+          { t: 12840, f: NOTE.G4, dur: 1.7, vol: 0.16, str: 0 },
+          { t: 13460, f: NOTE.D4, dur: 3.2, vol: 0.21, bass: NOTE.A3, bend: true, str: 0 },
+          { t: 13840, f: NOTE.D5, dur: 3.0, vol: 0.13, str: 1 }
+        ]
+      },
+      {
+        id: 'trang-thu',
+        title: 'Trăng Thu Sông Hương',
+        mood: 'Chậm rãi, trầm ấm, sâu lắng cố đô',
+        durationMs: 16400,
+        notes: [
+          { t: 0,     f: NOTE.A3, dur: 2.6, vol: 0.18, str: 0 },
+          { t: 620,   f: NOTE.D4, dur: 2.4, vol: 0.19, bend: true, str: 0 },
+          { t: 1480,  f: NOTE.E4, dur: 1.8, vol: 0.16, str: 0 },
+          { t: 2120,  f: NOTE.G4, dur: 2.5, vol: 0.19, bass: NOTE.D4, grace: NOTE.E4, str: 1 },
+          { t: 3180,  f: NOTE.A4, dur: 2.6, vol: 0.20, bend: true, str: 1 },
+          { t: 4280,  f: NOTE.G4, dur: 1.9, vol: 0.16, str: 0 },
+          { t: 4980,  f: NOTE.E4, dur: 2.4, vol: 0.18, bass: NOTE.A3, str: 0 },
+          { t: 6040,  f: NOTE.D4, dur: 2.6, vol: 0.18, str: 0 },
+          { t: 7060,  f: NOTE.A4, dur: 2.2, vol: 0.19, bass: NOTE.D4, grace: NOTE.B4, str: 1 },
+          { t: 8140,  f: NOTE.D5, dur: 2.6, vol: 0.19, bend: true, str: 1 },
+          { t: 9320,  f: NOTE.B4, dur: 2.0, vol: 0.17, str: 1 },
+          { t: 10060, f: NOTE.A4, dur: 2.3, vol: 0.18, bass: NOTE.G4, grace: NOTE.G4, str: 0 },
+          { t: 11220, f: NOTE.G4, dur: 2.1, vol: 0.17, str: 0 },
+          { t: 12120, f: NOTE.E4, dur: 2.2, vol: 0.16, bass: NOTE.A3, str: 0 },
+          { t: 13260, f: NOTE.D4, dur: 3.4, vol: 0.20, bass: NOTE.A3, bend: true, str: 0 },
+          { t: 13960, f: NOTE.A4, dur: 3.0, vol: 0.12, str: 1 }
+        ]
+      },
+      {
+        id: 'may-troi',
+        title: 'Mây Trôi Cố Đô',
+        mood: 'Nhẹ bẫng, rải âm êm ái như mây lướt',
+        durationMs: 15600,
+        notes: [
+          { t: 0,     f: NOTE.D4, dur: 2.2, vol: 0.17, str: 0 },
+          { t: 380,   f: NOTE.A4, dur: 2.2, vol: 0.16, str: 1 },
+          { t: 760,   f: NOTE.D5, dur: 2.4, vol: 0.18, str: 1 },
+          { t: 1540,  f: NOTE.E5, dur: 2.0, vol: 0.17, grace: NOTE.D5, str: 1 },
+          { t: 2340,  f: NOTE.B4, dur: 2.1, vol: 0.17, bass: NOTE.G4, str: 0 },
+          { t: 3120,  f: NOTE.A4, dur: 2.2, vol: 0.17, str: 0 },
+          { t: 3920,  f: NOTE.G4, dur: 2.3, vol: 0.18, bass: NOTE.D4, str: 0 },
+          { t: 4320,  f: NOTE.B4, dur: 2.1, vol: 0.15, str: 1 },
+          { t: 4720,  f: NOTE.D5, dur: 2.4, vol: 0.18, str: 1 },
+          { t: 5620,  f: NOTE.A4, dur: 2.0, vol: 0.17, str: 0 },
+          { t: 6380,  f: NOTE.B4, dur: 2.2, vol: 0.18, grace: NOTE.D5, bend: true, str: 1 },
+          { t: 7420,  f: NOTE.E5, dur: 2.3, vol: 0.18, bass: NOTE.A4, str: 1 },
+          { t: 8420,  f: NOTE.D5, dur: 2.0, vol: 0.17, str: 1 },
+          { t: 9180,  f: NOTE.B4, dur: 2.0, vol: 0.16, str: 0 },
+          { t: 9940,  f: NOTE.A4, dur: 2.4, vol: 0.18, bass: NOTE.D4, str: 0 },
+          { t: 10860, f: NOTE.G4, dur: 2.1, vol: 0.16, str: 0 },
+          { t: 11640, f: NOTE.E4, dur: 2.1, vol: 0.15, str: 0 },
+          { t: 12440, f: NOTE.D4, dur: 3.2, vol: 0.18, bass: NOTE.A3, str: 0 },
+          { t: 12900, f: NOTE.A4, dur: 3.0, vol: 0.14, str: 1 },
+          { t: 13360, f: NOTE.D5, dur: 3.0, vol: 0.13, str: 1 }
+        ]
+      },
+      {
+        id: 'hoa-sen',
+        title: 'Hoa Sen Đêm Tĩnh',
+        mood: 'Thiền vị, khoan thai, dịu tâm khi đọc',
+        durationMs: 16800,
+        notes: [
+          { t: 0,     f: NOTE.G4, dur: 2.8, vol: 0.17, bass: NOTE.D4, str: 0 },
+          { t: 1180,  f: NOTE.A4, dur: 2.6, vol: 0.16, str: 1 },
+          { t: 2360,  f: NOTE.B4, dur: 2.8, vol: 0.18, bend: true, str: 1 },
+          { t: 3740,  f: NOTE.A4, dur: 2.4, vol: 0.16, str: 0 },
+          { t: 4860,  f: NOTE.G4, dur: 2.8, vol: 0.17, bass: NOTE.D4, str: 0 },
+          { t: 6280,  f: NOTE.E4, dur: 2.5, vol: 0.15, str: 0 },
+          { t: 7460,  f: NOTE.D4, dur: 3.0, vol: 0.18, bass: NOTE.A3, str: 0 },
+          { t: 9040,  f: NOTE.A4, dur: 2.6, vol: 0.17, grace: NOTE.G4, str: 1 },
+          { t: 10360, f: NOTE.D5, dur: 2.9, vol: 0.18, bass: NOTE.G4, bend: true, str: 1 },
+          { t: 11840, f: NOTE.B4, dur: 2.4, vol: 0.16, str: 1 },
+          { t: 13040, f: NOTE.A4, dur: 2.6, vol: 0.16, str: 0 },
+          { t: 14280, f: NOTE.G4, dur: 3.4, vol: 0.18, bass: NOTE.D4, bend: true, str: 0 }
+        ]
+      },
+      {
+        id: 'gio-tho',
+        title: 'Gió Nhẹ Trang Thơ',
+        mood: 'Trong trẻo, sáng trong, nhẹ nhàng',
+        durationMs: 14800,
+        notes: [
+          { t: 0,     f: NOTE.D5, dur: 1.8, vol: 0.18, bass: NOTE.D4, str: 1 },
+          { t: 440,   f: NOTE.B4, dur: 1.5, vol: 0.16, str: 1 },
+          { t: 840,   f: NOTE.A4, dur: 1.7, vol: 0.17, str: 0 },
+          { t: 1320,  f: NOTE.B4, dur: 1.6, vol: 0.17, grace: NOTE.D5, str: 1 },
+          { t: 1880,  f: NOTE.E5, dur: 2.1, vol: 0.19, bass: NOTE.G4, str: 1 },
+          { t: 2680,  f: NOTE.D5, dur: 1.6, vol: 0.17, str: 1 },
+          { t: 3160,  f: NOTE.B4, dur: 1.6, vol: 0.16, str: 0 },
+          { t: 3640,  f: NOTE.A4, dur: 2.0, vol: 0.18, bass: NOTE.D4, str: 0 },
+          { t: 4460,  f: NOTE.G4, dur: 1.6, vol: 0.16, str: 0 },
+          { t: 4920,  f: NOTE.A4, dur: 1.6, vol: 0.17, str: 0 },
+          { t: 5400,  f: NOTE.B4, dur: 1.9, vol: 0.18, bass: NOTE.G4, str: 1 },
+          { t: 6160,  f: NOTE.D5, dur: 1.9, vol: 0.19, grace: NOTE.E5, str: 1 },
+          { t: 6960,  f: NOTE.G5, dur: 2.1, vol: 0.17, bass: NOTE.D4, str: 1 },
+          { t: 7820,  f: NOTE.E5, dur: 1.6, vol: 0.16, str: 1 },
+          { t: 8340,  f: NOTE.D5, dur: 1.8, vol: 0.17, str: 1 },
+          { t: 9040,  f: NOTE.B4, dur: 1.6, vol: 0.16, str: 0 },
+          { t: 9560,  f: NOTE.A4, dur: 1.9, vol: 0.18, bass: NOTE.D4, str: 0 },
+          { t: 10340, f: NOTE.G4, dur: 1.7, vol: 0.16, str: 0 },
+          { t: 10960, f: NOTE.E4, dur: 1.7, vol: 0.15, str: 0 },
+          { t: 11580, f: NOTE.G4, dur: 1.8, vol: 0.17, str: 1 },
+          { t: 12260, f: NOTE.A4, dur: 1.9, vol: 0.18, str: 1 },
+          { t: 13040, f: NOTE.D5, dur: 3.0, vol: 0.19, bass: NOTE.D4, bend: true, str: 1 }
+        ]
+      }
     ];
 
+    let activeTrackId = null;
     let s1Idx = 0;
     let s2Idx = 0;
 
@@ -557,31 +658,33 @@
       recitalTimers.forEach((id) => clearTimeout(id));
       recitalTimers = [];
       isPlayingRecital = false;
+      activeTrackId = null;
       updateDockUI();
     }
 
-    function toggleRecital() {
-      if (isPlayingRecital) {
+    function playTrack(trackId) {
+      const track = TRACKS.find((t) => t.id === trackId) || TRACKS[0];
+      if (isPlayingRecital && activeTrackId === track.id) {
         stopRecital();
         return;
       }
-      if (!enabled) {
-        enabled = true;
-      }
+      stopRecital();
+      if (!enabled) enabled = true;
       isPlayingRecital = true;
+      activeTrackId = track.id;
       updateDockUI();
 
-      FULL_RECITAL.forEach((n) => {
+      track.notes.forEach((n) => {
         const id = setTimeout(() => {
-          if (!enabled || !isPlayingRecital) return;
+          if (!enabled || !isPlayingRecital || activeTrackId !== track.id) return;
           if (n.grace) {
-            synthLuteNote(n.grace, { dur: 0.4, vol: n.vol * 0.55 });
-            synthLuteNote(n.f, { dur: n.dur, vol: n.vol, bend: n.bend, delaySec: 0.07 });
+            synthLuteNote(n.grace, { dur: 0.42, vol: n.vol * 0.5 });
+            synthLuteNote(n.f, { dur: n.dur, vol: n.vol, bend: n.bend, delaySec: 0.075 });
           } else {
             synthLuteNote(n.f, { dur: n.dur, vol: n.vol, bend: n.bend });
           }
           if (n.bass) {
-            synthLuteNote(n.bass, { dur: n.dur + 0.5, vol: n.vol * 0.48, delaySec: 0.015 });
+            synthLuteNote(n.bass, { dur: n.dur + 0.55, vol: n.vol * 0.45, delaySec: 0.015 });
           }
           const strEl = document.getElementById(n.str === 0 ? 'lute-string-1' : 'lute-string-2');
           vibrateString(strEl);
@@ -590,9 +693,12 @@
       });
 
       const endTimer = setTimeout(() => {
-        isPlayingRecital = false;
-        updateDockUI();
-      }, 15200);
+        if (activeTrackId === track.id) {
+          isPlayingRecital = false;
+          activeTrackId = null;
+          updateDockUI();
+        }
+      }, track.durationMs + 800);
       recitalTimers.push(endTimer);
     }
 
@@ -612,17 +718,24 @@
         label.textContent = enabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
       }
       if (melodyBtn) {
+        const active = TRACKS.find((t) => t.id === activeTrackId);
         melodyBtn.classList.toggle('is-on', isPlayingRecital);
-        melodyBtn.textContent = isPlayingRecital ? '❚❚ Dừng khúc' : '♪ Khúc Nguyệt Cầm';
+        melodyBtn.textContent = active ? `♪ ${active.title} ▾` : '♪ Chọn khúc (5 bài) ▾';
       }
+      document.querySelectorAll('.music-track-btn').forEach((item) => {
+        const isCurrent = isPlayingRecital && item.dataset.trackId === activeTrackId;
+        item.classList.toggle('is-playing', isCurrent);
+      });
     }
 
     return {
+      TRACKS,
       pluckMelodicString,
       playLuteFlourish,
       playTransitionChime,
       playSoftTick,
-      toggleRecital,
+      playTrack,
+      stopRecital,
       toggle,
       updateDockUI,
       isEnabled: () => enabled
@@ -630,14 +743,63 @@
   })();
 
   function initAudioDock() {
+    const dock = document.querySelector('.audio-dock');
     const toggleBtn = document.getElementById('audio-toggle-btn');
     const melodyBtn = document.getElementById('audio-melody-btn');
+
     if (toggleBtn) {
       toggleBtn.addEventListener('click', () => DanNguyetAudio.toggle());
     }
-    if (melodyBtn) {
-      melodyBtn.addEventListener('click', () => DanNguyetAudio.toggleRecital());
+
+    if (dock && melodyBtn) {
+      // Build 5-track soothing music menu popover automatically across all 9 pages
+      const menu = document.createElement('div');
+      menu.className = 'music-menu';
+      menu.setAttribute('role', 'menu');
+      menu.innerHTML = `
+        <div class="music-menu-header">
+          <span>✦ Nhạc Đàn Nguyệt (5 khúc)</span>
+          <button type="button" class="music-stop-btn" id="music-stop-all">❚❚ Dừng</button>
+        </div>
+        ${DanNguyetAudio.TRACKS.map((t, i) => `
+          <button type="button" class="music-track-btn" data-track-id="${t.id}" role="menuitem">
+            <span class="music-track-num">0${i + 1}</span>
+            <span class="music-track-info">
+              <span class="music-track-title">${t.title}</span>
+              <span class="music-track-mood">${t.mood}</span>
+            </span>
+          </button>
+        `).join('')}
+      `;
+      dock.appendChild(menu);
+
+      melodyBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        menu.classList.toggle('open');
+      });
+
+      menu.querySelectorAll('.music-track-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          DanNguyetAudio.playTrack(btn.dataset.trackId);
+        });
+      });
+
+      const stopBtn = menu.querySelector('#music-stop-all');
+      if (stopBtn) {
+        stopBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          DanNguyetAudio.stopRecital();
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!dock.contains(e.target)) {
+          menu.classList.remove('open');
+        }
+      });
     }
+
     DanNguyetAudio.updateDockUI();
   }
 
