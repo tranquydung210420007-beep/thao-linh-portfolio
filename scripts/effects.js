@@ -28,6 +28,60 @@
     document.body.classList.add('is-embedded');
   }
 
+  function initEmbedQuickNav() {
+    if (!isEmbedded) return;
+    const wrapper = document.querySelector('main.page-wrapper');
+    if (!wrapper || wrapper.querySelector('.embed-quick-nav')) return;
+
+    const currentFile = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const items = [
+      { key: 'home', local: 'index.html', label: '✿ Giới thiệu' },
+      { key: 'du-an', local: 'du-an.html', label: '◈ Dự án' },
+      { sep: true },
+      { key: 'bai-1', local: 'bai-1.html', label: '01' },
+      { key: 'bai-2', local: 'bai-2.html', label: '02' },
+      { key: 'bai-3', local: 'bai-3.html', label: '03' },
+      { key: 'bai-4', local: 'bai-4.html', label: '04' },
+      { key: 'bai-5', local: 'bai-5.html', label: '05' },
+      { key: 'bai-6', local: 'bai-6.html', label: '06' },
+      { sep: true },
+      { key: 'tong-ket', local: 'tong-ket.html', label: '✦ Tổng kết' }
+    ];
+
+    const nav = document.createElement('nav');
+    nav.className = 'embed-quick-nav';
+    nav.setAttribute('aria-label', 'Điều hướng nhanh Portfolio');
+    nav.innerHTML = items.map((it) => {
+      if (it.sep) return '<span class="embed-quick-nav-sep" aria-hidden="true"></span>';
+      const isCur = currentFile === it.local || (currentFile === '' && it.local === 'index.html');
+      return `<a data-page="${it.key}" href="${it.local}" class="${isCur ? 'active' : ''}">${it.label}</a>`;
+    }).join('');
+
+    wrapper.insertBefore(nav, wrapper.firstChild);
+  }
+
+  function initBackToTop() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'back-to-top-btn';
+    btn.setAttribute('aria-label', 'Lên đầu trang');
+    btn.title = 'Lên đầu trang';
+    btn.textContent = '↑';
+    document.body.appendChild(btn);
+
+    const toggleVis = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      btn.classList.toggle('is-visible', y > 360);
+    };
+    window.addEventListener('scroll', toggleVis, { passive: true });
+    toggleVis();
+
+    btn.addEventListener('click', () => {
+      DanNguyetAudio.playSoftTick();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   let transitionVeil = null;
 
   function initPageTransitionVeil() {
@@ -800,6 +854,39 @@
       });
     }
 
+    if (dock) {
+      // Collapsible toggle so the floating dock never blocks reading
+      const collapseBtn = document.createElement('button');
+      collapseBtn.type = 'button';
+      collapseBtn.className = 'audio-collapse-btn';
+      collapseBtn.setAttribute('aria-label', 'Thu gọn thanh âm thanh');
+      collapseBtn.title = 'Thu gọn / Mở rộng thanh âm thanh';
+      dock.appendChild(collapseBtn);
+
+      const syncCollapsed = (collapsed) => {
+        dock.classList.toggle('is-collapsed', collapsed);
+        collapseBtn.textContent = collapsed ? '♪' : '−';
+        collapseBtn.setAttribute('aria-label', collapsed ? 'Mở rộng thanh âm thanh' : 'Thu gọn thanh âm thanh');
+        if (collapsed) {
+          const openMenu = dock.querySelector('.music-menu');
+          if (openMenu) openMenu.classList.remove('open');
+        }
+        try { sessionStorage.setItem('tl_audio_dock_collapsed', collapsed ? '1' : '0'); } catch (_) {}
+      };
+
+      let initCol = window.innerWidth <= 720;
+      try {
+        const saved = sessionStorage.getItem('tl_audio_dock_collapsed');
+        if (saved !== null) initCol = saved === '1';
+      } catch (_) {}
+      syncCollapsed(initCol);
+
+      collapseBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        syncCollapsed(!dock.classList.contains('is-collapsed'));
+      });
+    }
+
     DanNguyetAudio.updateDockUI();
   }
 
@@ -1047,19 +1134,38 @@
   }
 
   function initPromptStudio() {
-    const tabs = document.querySelectorAll('.prompt-tab-btn');
-    const panels = document.querySelectorAll('.prompt-panel');
-    tabs.forEach((tab) => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-tab');
-        tabs.forEach((t) => t.classList.remove('active'));
-        panels.forEach((p) => p.classList.remove('active'));
-        tab.classList.add('active');
+    // 1. Top-level Task Switcher (Tác vụ 1, 2, 3)
+    const taskBtns = document.querySelectorAll('.task-switch-btn');
+    const taskPanes = document.querySelectorAll('.task-pane');
+    taskBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-task');
+        taskBtns.forEach((b) => b.classList.remove('active'));
+        taskPanes.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
         const el = document.getElementById(target);
         if (el) el.classList.add('active');
       });
     });
 
+    // 2. Scoped Prompt Level Tabs (works independently inside each .task-pane or single container)
+    document.querySelectorAll('.prompt-tabs').forEach((tabGroup) => {
+      const scope = tabGroup.closest('.task-pane') || tabGroup.closest('.glass-card') || document;
+      const tabs = tabGroup.querySelectorAll('.prompt-tab-btn');
+      const panels = scope.querySelectorAll('.prompt-panel');
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach((t) => t.classList.remove('active'));
+          panels.forEach((p) => p.classList.remove('active'));
+          tab.classList.add('active');
+          const el = scope.querySelector(`#${CSS.escape(target)}`) || document.getElementById(target);
+          if (el) el.classList.add('active');
+        });
+      });
+    });
+
+    // 3. Before / After Comparison Slider (+ optional task switcher)
     const slider = document.querySelector('.compare-range');
     const afterLayer = document.querySelector('.compare-after');
     const handle = document.querySelector('.compare-handle');
@@ -1071,6 +1177,21 @@
       };
       slider.addEventListener('input', sync);
       sync();
+
+      const beforeImg = document.getElementById('compare-before-img');
+      const afterImg = document.getElementById('compare-after-img');
+      const leftTag = document.querySelector('.compare-tag-left');
+      const rightTag = document.querySelector('.compare-tag-right');
+      document.querySelectorAll('[data-compare-before]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-compare-before]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          if (beforeImg) beforeImg.src = btn.getAttribute('data-compare-before');
+          if (afterImg) afterImg.src = btn.getAttribute('data-compare-after');
+          if (leftTag && btn.dataset.leftLabel) leftTag.textContent = btn.dataset.leftLabel;
+          if (rightTag && btn.dataset.rightLabel) rightTag.textContent = btn.dataset.rightLabel;
+        });
+      });
     }
   }
 
@@ -1114,7 +1235,9 @@
   /* ---------- BOOTSTRAP ---------- */
   document.addEventListener('DOMContentLoaded', () => {
     initPageTransitionVeil();
+    initEmbedQuickNav();
     wirePortfolioLinks();
+    initBackToTop();
     initClickRipples();
     initMobileNav();
     initReadingProgress();

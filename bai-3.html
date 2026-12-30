@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 3: Viết Prompt hiệu quả — Digital Portfolio Đinh Thị Thảo Linh</title>
-  <link rel="stylesheet" href="styles/theme.css?v=5" />
+  <link rel="stylesheet" href="styles/theme.css?v=6" />
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"></div>
@@ -65,7 +65,7 @@
       <div class="page-hero-content">
         <div class="hero-eyebrow">✦ Chương 3 · Mục 3.4 · Công nghệ số &amp; AI ✦</div>
         <h1>Bài 3: Viết Prompt hiệu quả</h1>
-        <p>Tư duy đặt câu hỏi, cấu trúc câu lệnh và tối ưu tương tác với Trí tuệ nhân tạo</p>
+        <p>Thực nghiệm đầy đủ 9 Prompt thuộc 3 tác vụ học tập — đối chiếu cơ chế phản hồi của LLM</p>
       </div>
       <div class="seal-stamp seal-stamp--lg">
         <span class="seal-stamp-top">MỤC 3.4</span>
@@ -86,166 +86,550 @@
             Trong quá trình học tập, các mô hình ngôn ngữ lớn (LLMs) có thể hỗ trợ người học tiếp cận tài liệu, giải quyết những vấn đề phức tạp và củng cố kiến thức. Tuy nhiên, chất lượng phản hồi phụ thuộc đáng kể vào cách người dùng xây dựng câu lệnh (prompt).
           </p>
           <p style="font-size:0.93rem; color:var(--text-secondary);">
-            Thực nghiệm này nhằm khảo sát sự khác biệt về chất lượng đầu ra khi sử dụng <strong>ba cấp độ prompt: cơ bản, cải tiến và nâng cao</strong>; từ đó xác định những kỹ thuật giúp nâng cao hiệu quả tương tác với AI trong học tập.
+            Thực nghiệm này nhằm khảo sát sự khác biệt về chất lượng đầu ra khi sử dụng <strong>ba cấp độ prompt: cơ bản, cải tiến và nâng cao</strong> xuyên suốt 3 tác vụ học thuật điển hình; từ đó xác định những kỹ thuật Prompt Engineering giúp tối ưu hóa tương tác với AI.
           </p>
         </div>
         <div class="glass-card">
           <div class="card-kicker">◈ Thiết lập thực nghiệm</div>
           <ul class="styled-list">
-            <li><strong>Tài liệu học thuật:</strong> Nguyễn Hồng Anh (2023), <em>Căn tính trong văn học – Một số bình diện nghiên cứu</em>.</li>
-            <li><strong>Công cụ thử nghiệm:</strong> ChatGPT.</li>
-            <li><strong>Phương pháp:</strong> Xây dựng và lần lượt thử nghiệm 9 prompt thuộc 3 tác vụ học tập khác nhau, sau đó đối chiếu kết quả theo các tiêu chí: độ chính xác, tính đầy đủ, cấu trúc, chiều sâu và khả năng ứng dụng.</li>
+            <li><strong>Tài liệu học thuật:</strong> Nguyễn Hồng Anh (2023), <em>Căn tính trong văn học – Một số bình diện nghiên cứu</em>, Tạp chí Khoa học Trường ĐH Sư phạm TP.HCM, tập 20, số 7, tr. 1235–1247.</li>
+            <li><strong>Công cụ thử nghiệm:</strong> ChatGPT (đính kèm trực tiếp tệp PDF bài báo khoa học).</li>
+            <li><strong>Phương pháp:</strong> Xây dựng và lần lượt thử nghiệm đầy đủ <strong>9 prompt thuộc 3 tác vụ học tập</strong> (Tóm tắt tài liệu · Giải thích khái niệm · Tạo câu hỏi ôn tập), đối chiếu theo 5 tiêu chí: độ chính xác, tính đầy đủ, cấu trúc, chiều sâu và khả năng ứng dụng.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- 2. Interactive Prompt Studio (3 Cấp độ + Thanh kéo so sánh) -->
+    <!-- 2. Interactive 3-Task x 3-Level Prompt Studio -->
     <section class="section-block reveal">
       <div class="section-header">
         <span class="section-num">2</span>
-        <h2 class="section-title">Phòng Thực Nghiệm So Sánh 3 Cấp Độ Prompt</h2>
+        <h2 class="section-title">Phòng Thực Nghiệm 3 Tác Vụ × 3 Cấp Độ (9 Prompt &amp; 12 Minh Chứng)</h2>
       </div>
 
-      <div class="glass-card" style="margin-bottom:1.6rem;">
-        <div class="card-kicker">Tác vụ 1 · Tóm tắt tài liệu học thuật</div>
-        <p style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:0.9rem;">
-          <strong>Mục tiêu:</strong> Chắt lọc nội dung cốt lõi của bài báo khoa học, nhận diện hệ thống luận điểm và các kết luận quan trọng mà không làm sai lệch tư tưởng của tác giả. Bấm chọn từng cấp độ bên dưới để so sánh câu lệnh và đầu ra AI:
-        </p>
+      <div class="prompt-tabs-hint" role="note">
+        <span class="prompt-tabs-hint-dot" aria-hidden="true"></span>
+        <span><strong>Hướng dẫn xem:</strong> Chọn 1 trong <strong>3 Tác vụ</strong> bên dưới, sau đó chuyển đổi qua <strong>3 Cấp độ Prompt</strong> để xem đầy đủ 9 câu lệnh, 12 ảnh chụp ChatGPT thật và bảng đánh giá ▾</span>
+      </div>
 
-        <div class="prompt-tabs-hint" role="note">
-          <span class="prompt-tabs-hint-dot" aria-hidden="true"></span>
-          <span><strong>Lưu ý:</strong> Nhấn vào từng thẻ bên dưới để xem minh chứng sử dụng AI chi tiết ▾</span>
-        </div>
+      <!-- 3-Task Switcher -->
+      <div class="task-switcher" role="tablist" aria-label="Chọn tác vụ thực nghiệm Prompt">
+        <button class="task-switch-btn active" type="button" data-task="task-1">
+          <span class="task-switch-kicker">✦ Tác vụ 01 · 3 Prompt · 4 Ảnh</span>
+          <span class="task-switch-title">Tóm tắt tài liệu học thuật</span>
+          <span class="task-switch-sub">Chắt lọc luận điểm &amp; sơ đồ lập luận</span>
+        </button>
+        <button class="task-switch-btn" type="button" data-task="task-2">
+          <span class="task-switch-kicker">✦ Tác vụ 02 · 3 Prompt · 4 Ảnh</span>
+          <span class="task-switch-title">Giải thích khái niệm phức tạp</span>
+          <span class="task-switch-sub">Khái niệm “Căn tính” + Ví dụ văn học</span>
+        </button>
+        <button class="task-switch-btn" type="button" data-task="task-3">
+          <span class="task-switch-kicker">✦ Tác vụ 03 · 3 Prompt · 4 Ảnh</span>
+          <span class="task-switch-title">Tạo bộ câu hỏi ôn tập</span>
+          <span class="task-switch-sub">Thang Bloom 4 cấp + Few-shot mẫu</span>
+        </button>
+      </div>
 
-        <div class="prompt-tabs" role="tablist">
-          <button class="prompt-tab-btn active" type="button" data-tab="lvl-1">Cấp 1 · Prompt Cơ bản</button>
-          <button class="prompt-tab-btn" type="button" data-tab="lvl-2">Cấp 2 · Prompt Cải tiến</button>
-          <button class="prompt-tab-btn" type="button" data-tab="lvl-3">Cấp 3 · Prompt Nâng cao (Role + CoT)</button>
-        </div>
+      <!-- ==================== TÁC VỤ 1 ==================== -->
+      <div id="task-1" class="task-pane active">
+        <div class="glass-card" style="margin-bottom:1.6rem;">
+          <div class="card-kicker">Tác vụ 1 · Tóm tắt tài liệu học thuật</div>
+          <p style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:1rem;">
+            <strong>Mục tiêu:</strong> Chắt lọc nội dung cốt lõi của bài báo khoa học Nguyễn Hồng Anh (2023), nhận diện hệ thống luận điểm và các kết luận quan trọng mà không làm sai lệch tư tưởng của tác giả.
+          </p>
 
-        <!-- Level 1 -->
-        <div id="lvl-1" class="prompt-panel active">
-          <div class="prompt-box">
-            <div class="info-label">Câu lệnh (Prompt ban đầu)</div>
-            “Hãy tóm tắt bài báo khoa học này”
+          <div class="prompt-tabs" role="tablist">
+            <button class="prompt-tab-btn active" type="button" data-tab="t1-lvl-1">Cấp 1 · Prompt Cơ bản</button>
+            <button class="prompt-tab-btn" type="button" data-tab="t1-lvl-2">Cấp 2 · Prompt Cải tiến</button>
+            <button class="prompt-tab-btn" type="button" data-tab="t1-lvl-3">Cấp 3 · Prompt Nâng cao (Role + CoT)</button>
           </div>
-          <div class="grid-2" style="align-items:start;">
-            <figure class="evidence-figure">
-              <img src="assets/images/bai3-prompt1.jpg" alt="Kết quả AI với Prompt ban đầu" />
-              <span class="evidence-zoom-badge">⤢ Phóng to</span>
-              <figcaption class="evidence-caption">Kết quả đầu ra ChatGPT — Prompt cơ bản</figcaption>
-            </figure>
-            <div class="info-item" style="padding:1.2rem;">
-              <div class="info-label">Nhận xét kết quả Cấp 1</div>
-              <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
-                Với prompt cơ bản, AI có xu hướng tạo ra bản tóm tắt khái quát, tập trung vào việc liệt kê ba bình diện nghiên cứu gồm xây dựng hình tượng nhân vật, kí ức tự sự và thân thể biểu đạt. Tuy nhiên, mối quan hệ giữa các luận điểm và cơ sở lý thuyết chưa được thể hiện rõ.
-              </p>
+
+          <!-- T1 Level 1 -->
+          <div id="t1-lvl-1" class="prompt-panel active">
+            <div class="technique-badges">
+              <span class="technique-badge">Zero-shot cơ bản</span>
+              <span class="technique-badge">Đính kèm PDF bài báo</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 1.1 (Cơ bản)</div>
+              “Hãy tóm tắt bài báo khoa học này.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t1-lvl1.png" alt="Ảnh 1 — Kết quả ChatGPT Tác vụ 1 Cấp độ 1" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 1: Kết quả đầu ra ChatGPT — Tác vụ 1, Prompt cơ bản</figcaption>
+              </figure>
+              <div class="info-item" style="padding:1.2rem;">
+                <div class="info-label">Đánh giá nhanh đầu ra Cấp 1</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  AI đưa ra bản tóm tắt khái quát gồm thông tin thư mục và liệt kê ba bình diện nghiên cứu (hình tượng nhân vật, kí ức tự sự, thân thể biểu đạt). Tuy nhiên, mối liên kết logic giữa các luận điểm và cơ sở lý thuyết của tác giả chưa được làm nổi bật.
+                </p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Level 2 -->
-        <div id="lvl-2" class="prompt-panel">
-          <div class="prompt-box">
-            <div class="info-label">Câu lệnh (Prompt cải tiến — Bổ sung cấu trúc &amp; ràng buộc nguồn)</div>
-            “Hãy tóm tắt bài báo theo các phần: vấn đề nghiên cứu, mục tiêu, nội dung chính, hệ thống luận điểm và kết luận. Trình bày bằng gạch đầu dòng, sử dụng ngôn ngữ học thuật nhưng dễ hiểu. Giữ lại các khái niệm quan trọng và không thêm thông tin ngoài tài liệu.”
+          <!-- T1 Level 2 -->
+          <div id="t1-lvl-2" class="prompt-panel">
+            <div class="technique-badges">
+              <span class="technique-badge">Phân cấu trúc mục rõ ràng</span>
+              <span class="technique-badge">Định dạng gạch đầu dòng</span>
+              <span class="technique-badge">Ràng buộc văn phong học thuật</span>
+              <span class="technique-badge">Chống suy diễn ngoài nguồn</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 1.2 (Cải tiến)</div>
+              “Hãy tóm tắt bài báo theo các phần: vấn đề nghiên cứu, mục tiêu, nội dung chính, hệ thống luận điểm và kết luận. Trình bày bằng gạch đầu dòng, sử dụng ngôn ngữ học thuật nhưng dễ hiểu. Giữ lại các khái niệm quan trọng và không thêm thông tin ngoài tài liệu.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t1-lvl2.png" alt="Ảnh 2 — Kết quả ChatGPT Tác vụ 1 Cấp độ 2" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 2: Kết quả đầu ra ChatGPT — Tác vụ 1, Prompt cải tiến</figcaption>
+              </figure>
+              <div class="info-item" style="padding:1.2rem;">
+                <div class="info-label">Đánh giá nhanh đầu ra Cấp 2</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  Kết quả có tổ chức mạch lạc hơn hẳn nhờ định sẵn các đầu mục lớn (<em>Vấn đề nghiên cứu</em>, <em>Mục tiêu</em>, <em>Hệ thống luận điểm</em>...), giữ lại chính xác các khái niệm nền tảng như tiếp cận của Michael Bamberg (<em>tính độc nhất</em> và <em>tính đồng nhất</em>) mà không lan man ra ngoài bài báo.
+                </p>
+              </div>
+            </div>
           </div>
-          <div class="grid-2" style="align-items:start;">
-            <figure class="evidence-figure">
-              <img src="assets/images/bai3-prompt2.jpg" alt="Kết quả AI với Prompt cải tiến" />
-              <span class="evidence-zoom-badge">⤢ Phóng to</span>
-              <figcaption class="evidence-caption">Kết quả đầu ra ChatGPT — Prompt cải tiến (Phần 1)</figcaption>
-            </figure>
-            <figure class="evidence-figure">
-              <img src="assets/images/bai3-output3.jpg" alt="Kết quả AI bổ sung với Prompt cải tiến" />
-              <span class="evidence-zoom-badge">⤢ Phóng to</span>
-              <figcaption class="evidence-caption">Kết quả đầu ra ChatGPT — Prompt cải tiến (Chi tiết luận điểm)</figcaption>
-            </figure>
-          </div>
-        </div>
 
-        <!-- Level 3 -->
-        <div id="lvl-3" class="prompt-panel">
-          <div class="prompt-box">
-            <div class="info-label">Câu lệnh (Prompt nâng cao — Role Prompting + Chia bước + Sơ đồ phân cấp + Ràng buộc 150 từ)</div>
-            “Bạn là một trợ lý nghiên cứu học thuật chuyên về lý luận văn học. Hãy đọc tài liệu và thực hiện lần lượt: (1) Xác định vấn đề nghiên cứu và mục đích của tác giả; (2) Phân tích cấu trúc lập luận và mối liên hệ giữa các phần; (3) Khái quát ba bình diện nghiên cứu căn tính trong văn học; (4) Chỉ ra những kết luận quan trọng nhất. Trình bày kết quả dưới dạng sơ đồ phân cấp gồm luận điểm lớn, luận điểm nhỏ và dẫn chứng tiêu biểu. Cuối cùng, đưa ra một đoạn tổng kết khoảng 150 từ. Chỉ sử dụng thông tin có trong tài liệu, không tự suy diễn hoặc bổ sung lý thuyết bên ngoài.”
+          <!-- T1 Level 3 -->
+          <div id="t1-lvl-3" class="prompt-panel">
+            <div class="technique-badges">
+              <span class="technique-badge">Role Prompting (Trợ lý nghiên cứu)</span>
+              <span class="technique-badge">Chain-of-Thought (4 bước)</span>
+              <span class="technique-badge">Sơ đồ phân cấp lập luận</span>
+              <span class="technique-badge">Giới hạn độ dài 150 từ</span>
+              <span class="technique-badge">Strict Grounding</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 1.3 (Nâng cao)</div>
+              “Bạn là một trợ lý nghiên cứu học thuật chuyên về lý luận văn học. Hãy đọc tài liệu và thực hiện lần lượt: (1) Xác định vấn đề nghiên cứu và mục đích của tác giả; (2) Phân tích cấu trúc lập luận và mối liên hệ giữa các phần; (3) Khái quát ba bình diện nghiên cứu căn tính trong văn học; (4) Chỉ ra những kết luận quan trọng nhất. Trình bày kết quả dưới dạng sơ đồ phân cấp gồm luận điểm lớn, luận điểm nhỏ và dẫn chứng tiêu biểu. Cuối cùng, đưa ra một đoạn tổng kết khoảng 150 từ. Chỉ sử dụng thông tin có trong tài liệu, không tự suy diễn hoặc bổ sung lý thuyết bên ngoài.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t1-lvl3a.png" alt="Ảnh 3 — Prompt nâng cao và phần I sơ đồ cấu trúc lập luận" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 3: Prompt nâng cao &amp; Phần I — Vấn đề nghiên cứu và mục đích tác giả</figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t1-lvl3b.png" alt="Ảnh 4 — Sơ đồ trực quan cấu trúc lập luận và mối liên hệ giữa các phần" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 4: Phần II — Sơ đồ cấu trúc lập luận phân cấp (Nhân vật · Kí ức · Thân thể → Kết luận)</figcaption>
+              </figure>
+            </div>
           </div>
-          <div class="grid-2" style="align-items:start;">
-            <figure class="evidence-figure">
-              <img src="assets/images/bai3-output4.jpg" alt="Kết quả AI với Prompt nâng cao phần 1" />
-              <span class="evidence-zoom-badge">⤢ Phóng to</span>
-              <figcaption class="evidence-caption">Kết quả đầu ra ChatGPT — Prompt nâng cao (Sơ đồ phân cấp)</figcaption>
-            </figure>
-            <figure class="evidence-figure">
-              <img src="assets/images/bai3-prompt3.jpg" alt="Kết quả AI với Prompt nâng cao phần 2" />
-              <span class="evidence-zoom-badge">⤢ Phóng to</span>
-              <figcaption class="evidence-caption">Kết quả đầu ra ChatGPT — Prompt nâng cao (Tổng kết 150 từ)</figcaption>
-            </figure>
+
+          <!-- Bảng đánh giá & Nhận xét Tác vụ 1 -->
+          <div class="eval-table-wrap">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí đối chiếu</th>
+                  <th>Prompt cơ bản</th>
+                  <th>Prompt cải tiến</th>
+                  <th>Prompt nâng cao</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Độ đầy đủ</strong></td>
+                  <td>Khái quát, dễ bỏ sót ý</td>
+                  <td>Bao quát các phần chính</td>
+                  <td><strong>Bao quát và có phân cấp</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Cấu trúc</strong></td>
+                  <td>Tự do, thiếu hệ thống</td>
+                  <td>Rõ ràng theo yêu cầu</td>
+                  <td><strong>Thể hiện rõ quan hệ giữa các luận điểm</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Chiều sâu</strong></td>
+                  <td>Chủ yếu kể lại nội dung</td>
+                  <td>Có phân loại nội dung</td>
+                  <td><strong>Làm rõ logic nghiên cứu (sơ đồ lập luận)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Khả năng sử dụng</strong></td>
+                  <td>Tham khảo nhanh</td>
+                  <td>Phục vụ ghi chép</td>
+                  <td><strong>Phục vụ nghiên cứu chuyên sâu, ôn tập</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-item" style="margin-top:1.1rem; padding:1rem 1.15rem;">
+            <div class="info-label">✦ Nhận xét kết quả Tác vụ 1</div>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin-top:0.35rem;">
+              Với prompt cơ bản, AI chỉ liệt kê ba bình diện nghiên cứu nhưng chưa chỉ ra mối liên hệ giữa các luận điểm và cơ sở lý thuyết. Prompt cải tiến giúp kết quả có tổ chức hơn nhờ định khung đầu mục. Trong khi đó, <strong>prompt nâng cao</strong> cho phép AI tiếp cận tài liệu theo tư duy trợ lý nghiên cứu, trực quan hóa cấu trúc lập luận thành sơ đồ phân cấp <em>Vấn đề xuất phát → Định hướng → 3 bình diện → Kết luận</em>, hữu ích nhất cho nghiên cứu chuyên sâu.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Interactive Before / After Comparison Slider -->
+      <!-- ==================== TÁC VỤ 2 ==================== -->
+      <div id="task-2" class="task-pane">
+        <div class="glass-card" style="margin-bottom:1.6rem;">
+          <div class="card-kicker">Tác vụ 2 · Giải thích một khái niệm phức tạp</div>
+          <p style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:1rem;">
+            <strong>Mục tiêu:</strong> Hiểu rõ khái niệm học thuật <strong>Căn tính (Identity) trong văn học</strong>, nắm được bản chất, cơ chế vận hành (tự định nghĩa vs. được định nghĩa; đồng nhất vs. cạnh tranh) và khả năng vận dụng vào phân tích tác phẩm văn học.
+          </p>
+
+          <div class="prompt-tabs" role="tablist">
+            <button class="prompt-tab-btn active" type="button" data-tab="t2-lvl-1">Cấp 1 · Prompt Cơ bản</button>
+            <button class="prompt-tab-btn" type="button" data-tab="t2-lvl-2">Cấp 2 · Prompt Cải tiến</button>
+            <button class="prompt-tab-btn" type="button" data-tab="t2-lvl-3">Cấp 3 · Prompt Nâng cao (Role + Ví dụ)</button>
+          </div>
+
+          <!-- T2 Level 1 -->
+          <div id="t2-lvl-1" class="prompt-panel active">
+            <div class="technique-badges">
+              <span class="technique-badge">Zero-shot định nghĩa</span>
+              <span class="technique-badge">Chưa giới hạn đối tượng &amp; ví dụ</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 2.1 (Cơ bản)</div>
+              “Hãy giải thích khái niệm căn tính trong văn học.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t2-lvl1.png" alt="Ảnh 5 — Kết quả ChatGPT Tác vụ 2 Cấp độ 1" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 5: Kết quả đầu ra ChatGPT — Tác vụ 2, Prompt cơ bản</figcaption>
+              </figure>
+              <div class="info-item" style="padding:1.2rem;">
+                <div class="info-label">Đánh giá nhanh đầu ra Cấp 1</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  AI giải thích dễ hiểu khái niệm cơ bản qua 2 chiều kích (<em>uniqueness</em> và <em>sameness/continuity</em>) kèm ví dụ đời sống giả định chung chung, chưa đào sâu cơ chế vận hành phức tạp trong tác phẩm văn học cụ thể.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- T2 Level 2 -->
+          <div id="t2-lvl-2" class="prompt-panel">
+            <div class="technique-badges">
+              <span class="technique-badge">Bám sát tài liệu cung cấp</span>
+              <span class="technique-badge">4 trụ cột nội dung</span>
+              <span class="technique-badge">Yêu cầu dẫn chứng tác phẩm trong bài báo</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 2.2 (Cải tiến)</div>
+              “Hãy giải thích khái niệm căn tính trong văn học dựa trên bài báo đã cung cấp. Trình bày theo các nội dung: định nghĩa, đặc điểm, các yếu tố hình thành và vai trò của căn tính trong việc xây dựng nhân vật. Sử dụng ví dụ minh họa từ các tác phẩm được đề cập trong bài báo.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t2-lvl2.png" alt="Ảnh 6 — Kết quả ChatGPT Tác vụ 2 Cấp độ 2" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 6: Kết quả đầu ra ChatGPT — Tác vụ 2, Prompt cải tiến</figcaption>
+              </figure>
+              <div class="info-item" style="padding:1.2rem;">
+                <div class="info-label">Đánh giá nhanh đầu ra Cấp 2</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  Chia rõ 4 phần nội dung học thuật theo đúng yêu cầu, bám chặt lý thuyết trong bài báo của Nguyễn Hồng Anh (2023) và biết lấy ví dụ từ chính các tác phẩm được tác giả phân tích.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- T2 Level 3 -->
+          <div id="t2-lvl-3" class="prompt-panel">
+            <div class="technique-badges">
+              <span class="technique-badge">Role Prompting (Giảng viên đại học)</span>
+              <span class="technique-badge">Định vị đối tượng người học</span>
+              <span class="technique-badge">5 bước sư phạm (CoT)</span>
+              <span class="technique-badge">Example-based Prompting</span>
+              <span class="technique-badge">Tách bạch Nguồn vs. Diễn giải</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 2.3 (Nâng cao)</div>
+              “Bạn là giảng viên đại học chuyên ngành lý luận văn học. Hãy giảng giải khái niệm ‘căn tính trong văn học’ cho một sinh viên đã có kiến thức cơ bản về văn học nhưng chưa tiếp cận sâu với lý thuyết này. Thực hiện theo trình tự: (1) Giải thích khái niệm bằng ngôn ngữ đơn giản; (2) Phân tích hai phương diện hình thành căn tính cá nhân: tự định nghĩa và được định nghĩa; (3) Làm rõ cơ chế đồng nhất và cạnh tranh giữa cá nhân với xã hội; (4) Phân tích sự biểu đạt căn tính qua kí ức tự sự và thân thể; (5) Đưa ra ví dụ cụ thể từ Gregor Samsa trong <em>Hóa thân</em> và Chó Con trong <em>Một thoáng ta rực rỡ ở nhân gian</em>. Sau mỗi nội dung lý thuyết, hãy đưa ra một ví dụ ngắn và giải thích vì sao ví dụ đó minh họa được khái niệm. Cuối cùng, tổng kết bằng một sơ đồ tư duy và ba câu hỏi kiểm tra mức độ hiểu bài. Phân biệt rõ nội dung từ tài liệu với phần diễn giải của bạn, không tự bổ sung những kết luận không có căn cứ.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t2-lvl3a.png" alt="Ảnh 7 — Prompt nâng cao và mở đầu Bài giảng Căn tính trong văn học" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 7: Prompt nâng cao (vai Giảng viên ĐH) &amp; cấu trúc bài giảng sư phạm</figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t2-lvl3b.png" alt="Ảnh 8 — Mô hình hình thành căn tính cá nhân và ví dụ minh họa" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 8: Mô hình trực quan hình thành căn tính (Yếu tố nội tại ↔ Ngoại tại) &amp; ví dụ giải thích</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Bảng đánh giá & Nhận xét Tác vụ 2 -->
+          <div class="eval-table-wrap">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí đối chiếu</th>
+                  <th>Prompt cơ bản</th>
+                  <th>Prompt cải tiến</th>
+                  <th>Prompt nâng cao</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Khả năng giải thích</strong></td>
+                  <td>Dễ hiểu nhưng khái quát</td>
+                  <td>Có hệ thống nội dung</td>
+                  <td><strong>Đi từ cơ bản đến chuyên sâu theo trình tự sư phạm</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Ví dụ minh họa</strong></td>
+                  <td>Thiếu hoặc chung chung</td>
+                  <td>Có ví dụ trong tài liệu</td>
+                  <td><strong>Ví dụ gắn chặt từng luận điểm (Gregor Samsa, Chó Con)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Tính sư phạm</strong></td>
+                  <td>Thấp</td>
+                  <td>Khá tốt</td>
+                  <td><strong>Rất cao (đóng vai giảng viên, dẫn dắt người học)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Khả năng ghi nhớ</strong></td>
+                  <td>Phụ thuộc người học</td>
+                  <td>Dễ hệ thống hóa</td>
+                  <td><strong>Có sơ đồ tư duy/mô hình và 3 câu hỏi tự kiểm tra</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-item" style="margin-top:1.1rem; padding:1rem 1.15rem;">
+            <div class="info-label">✦ Nhận xét kết quả Tác vụ 2</div>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin-top:0.35rem;">
+              Prompt cơ bản dễ đơn giản hóa khái niệm; prompt cải tiến khắc phục nhờ chia nhỏ phương diện. Đặc biệt, <strong>prompt nâng cao</strong> kết hợp <em>Role Prompting</em> (giảng viên đại học), chia bước sư phạm và minh họa gắn ví dụ cụ thể (<em>Hóa thân</em>, <em>Một thoáng ta rực rỡ ở nhân gian</em>) cùng mô hình tương tác nội tại – ngoại tại, giúp người học hiểu sâu bản chất và khả năng ứng dụng lý thuyết.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TÁC VỤ 3 ==================== -->
+      <div id="task-3" class="task-pane">
+        <div class="glass-card" style="margin-bottom:1.6rem;">
+          <div class="card-kicker">Tác vụ 3 · Tạo bộ câu hỏi ôn tập cho một chủ đề</div>
+          <p style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:1rem;">
+            <strong>Mục tiêu:</strong> Xây dựng hệ thống câu hỏi kiểm tra đầy đủ 4 tầng nhận thức (Nhận biết, Thông hiểu, Phân tích, Vận dụng) về chủ đề <em>Căn tính trong văn học</em> kèm đáp án và giải thích chuẩn hóa bằng kỹ thuật <strong>Few-shot Prompting</strong>.
+          </p>
+
+          <div class="prompt-tabs" role="tablist">
+            <button class="prompt-tab-btn active" type="button" data-tab="t3-lvl-1">Cấp 1 · Prompt Cơ bản</button>
+            <button class="prompt-tab-btn" type="button" data-tab="t3-lvl-2">Cấp 2 · Prompt Cải tiến</button>
+            <button class="prompt-tab-btn" type="button" data-tab="t3-lvl-3">Cấp 3 · Prompt Nâng cao (Role + Few-shot)</button>
+          </div>
+
+          <!-- T3 Level 1 -->
+          <div id="t3-lvl-1" class="prompt-panel active">
+            <div class="technique-badges">
+              <span class="technique-badge">Yêu cầu số lượng cơ bản (10 câu)</span>
+              <span class="technique-badge">Chưa có đáp án &amp; chuẩn thang nhận thức</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 3.1 (Cơ bản)</div>
+              “Hãy tạo 10 câu hỏi ôn tập về chủ đề căn tính trong văn học.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t3-lvl1.png" alt="Ảnh 9 — Kết quả ChatGPT Tác vụ 3 Cấp độ 1" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 9: Kết quả đầu ra ChatGPT — Tác vụ 3, Prompt cơ bản (chỉ có câu hỏi, thiếu đáp án)</figcaption>
+              </figure>
+              <div class="info-item" style="padding:1.2rem;">
+                <div class="info-label">Đánh giá nhanh đầu ra Cấp 1</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  AI tạo được 10 câu hỏi nhưng phân nhóm còn tự phát, độ khó không đồng đều và hoàn toàn thiếu đáp án gợi ý để sinh viên tự đối chiếu khi ôn thi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- T3 Level 2 -->
+          <div id="t3-lvl-2" class="prompt-panel">
+            <div class="technique-badges">
+              <span class="technique-badge">Phân 3 mức độ nhận thức</span>
+              <span class="technique-badge">Kèm đáp án ngắn gọn</span>
+              <span class="technique-badge">Bám sát tài liệu gốc</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 3.2 (Cải tiến)</div>
+              “Hãy tạo 10 câu hỏi ôn tập về chủ đề căn tính trong văn học dựa trên tài liệu đã cung cấp. Chia thành ba nhóm: nhận biết, thông hiểu và vận dụng. Mỗi câu hỏi cần có đáp án ngắn gọn, chính xác và bám sát nội dung bài báo.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t3-lvl2.png" alt="Ảnh 10 — Kết quả ChatGPT Tác vụ 3 Cấp độ 2" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 10: Kết quả đầu ra ChatGPT — Tác vụ 3, Prompt cải tiến (phân 3 nhóm kèm đáp án)</figcaption>
+              </figure>
+              <div class="info-item" style="padding:1.2rem;">
+                <div class="info-label">Đánh giá nhanh đầu ra Cấp 2</div>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.4rem;">
+                  Bộ câu hỏi đã phân tầng rõ ràng theo 3 mức độ và có đáp án chính xác bám sát bài báo, tuy nhiên chưa có phần giải thích lý do/mục tiêu kiểm tra của từng câu hỏi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- T3 Level 3 -->
+          <div id="t3-lvl-3" class="prompt-panel">
+            <div class="technique-badges">
+              <span class="technique-badge">Role Prompting (Chuyên gia học liệu)</span>
+              <span class="technique-badge">4 cấp độ thang Bloom (12 câu)</span>
+              <span class="technique-badge">Few-shot Prompting (Ví dụ mẫu)</span>
+              <span class="technique-badge">Kiểm soát trùng lặp &amp; nguồn</span>
+            </div>
+            <div class="prompt-box">
+              <div class="info-label">Prompt 3.3 (Nâng cao — Có ví dụ mẫu Few-shot thực tế)</div>
+              “Bạn là chuyên gia thiết kế học liệu và đánh giá năng lực sinh viên đại học. Hãy xây dựng một bộ câu hỏi ôn tập gồm 12 câu về chủ đề ‘Căn tính trong văn học’, chỉ dựa trên tài liệu đã cung cấp. Phân chia thành bốn cấp độ: (1) Nhận biết: kiểm tra khái niệm và thuật ngữ; (2) Thông hiểu: giải thích các cơ chế hình thành căn tính; (3) Phân tích: đối chiếu các bình diện xây dựng nhân vật, kí ức tự sự và thân thể; (4) Vận dụng: yêu cầu người học sử dụng lý thuyết để phân tích một tình huống hoặc nhân vật văn học. Với mỗi câu, cung cấp đáp án gợi ý và giải thích ngắn về kiến thức được kiểm tra. Đảm bảo câu hỏi không trùng lặp, có độ khó tăng dần và phân bố hợp lý.<br/><br/>
+              <strong>Minh họa định dạng bằng ví dụ (Few-shot):</strong> <em>Câu hỏi:</em> Căn tính cá nhân được hình thành từ những yếu tố nào? <em>Đáp án:</em> Sự kết hợp giữa yếu tố nội tại và ngoại tại. <em>Giải thích:</em> Cá nhân vừa tự định nghĩa bản thân vừa chịu tác động từ xã hội.”
+            </div>
+            <div class="grid-2" style="align-items:start;">
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t3-lvl3a.png" alt="Ảnh 11 — Prompt nâng cao Tác vụ 3 có ví dụ mẫu Few-shot" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 11: Prompt nâng cao (Role + 4 cấp độ + Ví dụ mẫu Few-shot) &amp; Mở đầu bộ 12 câu hỏi</figcaption>
+              </figure>
+              <figure class="evidence-figure">
+                <img src="assets/images/bai3-t3-lvl3b.png" alt="Ảnh 12 — Đầu ra chuẩn hóa định dạng Câu hỏi – Đáp án – Giải thích" />
+                <span class="evidence-zoom-badge">⤢ Phóng to</span>
+                <figcaption class="evidence-caption">Ảnh 12: Kết quả đầu ra chuẩn khớp 100% định dạng Few-shot (Câu hỏi → Đáp án → Giải thích)</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Bảng đánh giá & Nhận xét Tác vụ 3 -->
+          <div class="eval-table-wrap">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Tiêu chí đối chiếu</th>
+                  <th>Prompt cơ bản</th>
+                  <th>Prompt cải tiến</th>
+                  <th>Prompt nâng cao</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Số lượng và cấu trúc</strong></td>
+                  <td>Không kiểm soát tốt</td>
+                  <td>Có phân 3 nhóm</td>
+                  <td><strong>Phân cấp rõ ràng 4 mức độ Bloom (12 câu)</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Độ khó</strong></td>
+                  <td>Không đồng đều</td>
+                  <td>Tương đối hợp lý</td>
+                  <td><strong>Tăng dần đều theo năng lực nhận thức</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Đáp án</strong></td>
+                  <td>Thiếu hoặc không đầy đủ</td>
+                  <td>Có đáp án ngắn</td>
+                  <td><strong>Đủ Đáp án gợi ý + Giải thích mục tiêu kiểm tra</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Khả năng đánh giá</strong></td>
+                  <td>Chủ yếu ghi nhớ</td>
+                  <td>Ghi nhớ và thông hiểu</td>
+                  <td><strong>Đánh giá toàn diện đến Phân tích &amp; Vận dụng</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="info-item" style="margin-top:1.1rem; padding:1rem 1.15rem;">
+            <div class="info-label">✦ Nhận xét kết quả Tác vụ 3</div>
+            <p style="font-size:0.89rem; color:var(--text-secondary); margin-top:0.35rem;">
+              Prompt cơ bản tập trung quá nhiều vào ghi nhớ; prompt cải tiến đã phân loại theo nhận thức. Điểm đột phá của <strong>prompt nâng cao</strong> là bổ sung <strong>ví dụ mẫu (Few-shot Prompting)</strong> ngay trong câu lệnh: nhờ khuôn mẫu <em>Câu hỏi – Đáp án – Giải thích</em>, ChatGPT giữ cấu trúc đồng nhất tuyệt đối xuyên suốt cả 12 câu, khắc phục hoàn toàn lỗi trình bày thiếu nhất quán.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Before / After Comparison Slider (supports all 3 tasks) -->
       <div class="glass-card">
-        <div class="card-kicker">✦ Thanh kéo tương tác — So sánh trực quan Trước &amp; Sau</div>
-        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:1rem;">
-          Kéo thanh trượt sang trái hoặc phải để đối chiếu trực tiếp cấu trúc đầu ra giữa <strong>Prompt ban đầu</strong> và <strong>Prompt cải tiến</strong>:
+        <div class="card-kicker">✦ Thanh kéo tương tác — So sánh trực quan Trước &amp; Sau trên cả 3 Tác vụ</div>
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:0.85rem;">
+          Chọn Tác vụ rồi kéo thanh trượt sang trái/phải để đối chiếu trực tiếp chất lượng đầu ra giữa <strong>Prompt cơ bản (Cấp 1)</strong> và <strong>Prompt nâng cao (Cấp 3)</strong>:
         </p>
+        <div class="filter-tabs" style="margin-bottom:1rem;">
+          <button class="filter-btn active" type="button"
+                  data-compare-before="assets/images/bai3-t1-lvl1.png"
+                  data-compare-after="assets/images/bai3-t1-lvl3b.png"
+                  data-left-label="← Tác vụ 1 · Cơ bản"
+                  data-right-label="Tác vụ 1 · Nâng cao (Sơ đồ) →">Tác vụ 1 · Tóm tắt</button>
+          <button class="filter-btn" type="button"
+                  data-compare-before="assets/images/bai3-t2-lvl1.png"
+                  data-compare-after="assets/images/bai3-t2-lvl3b.png"
+                  data-left-label="← Tác vụ 2 · Cơ bản"
+                  data-right-label="Tác vụ 2 · Nâng cao (Mô hình) →">Tác vụ 2 · Giải thích</button>
+          <button class="filter-btn" type="button"
+                  data-compare-before="assets/images/bai3-t3-lvl1.png"
+                  data-compare-after="assets/images/bai3-t3-lvl3b.png"
+                  data-left-label="← Tác vụ 3 · Cơ bản"
+                  data-right-label="Tác vụ 3 · Nâng cao (Few-shot) →">Tác vụ 3 · Câu hỏi ôn tập</button>
+        </div>
         <div class="compare-slider">
-          <span class="compare-tag compare-tag-left">← Prompt ban đầu</span>
-          <span class="compare-tag compare-tag-right">Prompt cải tiến →</span>
+          <span class="compare-tag compare-tag-left">← Tác vụ 1 · Cơ bản</span>
+          <span class="compare-tag compare-tag-right">Tác vụ 1 · Nâng cao (Sơ đồ) →</span>
           <div class="compare-layer">
-            <img src="assets/images/bai3-prompt1.jpg" alt="Đầu ra Prompt ban đầu" />
+            <img id="compare-before-img" src="assets/images/bai3-t1-lvl1.png" alt="Đầu ra Prompt cơ bản" />
           </div>
           <div class="compare-layer compare-after">
-            <img src="assets/images/bai3-prompt2.jpg" alt="Đầu ra Prompt cải tiến" />
+            <img id="compare-after-img" src="assets/images/bai3-t1-lvl3b.png" alt="Đầu ra Prompt nâng cao" />
           </div>
           <div class="compare-handle"><span class="compare-knob">⇄</span></div>
-          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh Prompt ban đầu và Prompt cải tiến" />
+          <input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Kéo để so sánh Prompt cơ bản và Prompt nâng cao" />
         </div>
       </div>
     </section>
 
     <div class="cloud-divider" aria-hidden="true">❖ ✦ ❖</div>
 
-    <!-- 3. Phân tích cơ chế hoạt động & Đánh giá -->
+    <!-- 3. Phân tích cơ chế hoạt động của AI & Đánh giá tổng hợp -->
     <section class="section-block reveal">
       <div class="section-header">
         <span class="section-num">3</span>
-        <h2 class="section-title">Phân tích &amp; Đánh giá kết quả thực nghiệm</h2>
+        <h2 class="section-title">Phân tích cơ chế hoạt động của AI &amp; Đánh giá thực nghiệm</h2>
       </div>
 
       <div class="grid-3" style="margin-bottom:1.5rem;">
         <article class="glass-card tilt-card">
-          <div class="card-kicker">Cấp độ 1</div>
+          <div class="card-kicker">Cấp độ 1 · Zero-shot</div>
           <h3 class="card-heading">Prompt cơ bản</h3>
           <p style="font-size:0.9rem; color:var(--text-secondary);">
-            Ngắn gọn, dễ sử dụng và tiết kiệm thời gian. Tuy nhiên, yêu cầu thường mang tính khái quát, khiến AI phải tự quyết định phạm vi, cấu trúc và mức độ chi tiết của câu trả lời — kết quả dễ chưa đáp ứng đúng nhu cầu học tập.
+            Ngắn gọn, dễ dùng và tiết kiệm thời gian. Tuy nhiên, do không gian diễn giải quá rộng, LLM buộc phải tự suy đoán phạm vi, cấu trúc và mức độ chi tiết dựa trên xác suất phổ biến nhất — dẫn đến kết quả chung chung, thiếu chiều sâu chuyên ngành.
           </p>
         </article>
         <article class="glass-card tilt-card">
-          <div class="card-kicker">Cấp độ 2</div>
+          <div class="card-kicker">Cấp độ 2 · Structured</div>
           <h3 class="card-heading">Prompt cải tiến</h3>
           <p style="font-size:0.9rem; color:var(--text-secondary);">
-            Cung cấp thêm bối cảnh, mục tiêu và cấu trúc đầu ra. Nhờ đó, phản hồi có tổ chức và tính định hướng cao hơn, hạn chế tình trạng thiếu ý hoặc trình bày lan man.
+            Cung cấp bối cảnh tài liệu, mục tiêu và khung đầu mục rõ ràng. Nhờ ràng buộc cấu trúc, mô hình giảm độ nhiễu trong quá trình sinh từ tiếp theo (next-token prediction), hạn chế sót ý và trình bày lan man.
           </p>
         </article>
         <article class="glass-card tilt-card">
-          <div class="card-kicker">Cấp độ 3</div>
+          <div class="card-kicker">Cấp độ 3 · Prompt Engineering</div>
           <h3 class="card-heading">Prompt nâng cao</h3>
           <p style="font-size:0.9rem; color:var(--text-secondary);">
-            Kết hợp nhiều kỹ thuật Prompt Engineering như <strong>Role Prompting</strong>, chia nhỏ nhiệm vụ, <strong>Few-shot Prompting</strong> và kiểm soát nguồn thông tin — tạo ra kết quả chuyên sâu cho nghiên cứu học thuật.
+            Kết hợp đồng thời <strong>Role Prompting</strong>, <strong>chia nhỏ bước (CoT)</strong>, <strong>Few-shot Prompting</strong> và <strong>ràng buộc nguồn (Grounding)</strong> — định tuyến trực tiếp cơ chế chú ý (attention) của LLM vào đúng cấu trúc lập luận học thuật.
           </p>
         </article>
       </div>
 
       <div class="glass-card">
-        <div class="card-kicker">✦ Tại sao một số Prompt hiệu quả hơn? (Cơ chế phản hồi của LLM)</div>
+        <div class="card-kicker">✦ Tại sao một số Prompt hiệu quả vượt trội? (Giải mã 4 cơ chế phản hồi của LLM)</div>
         <ul class="styled-list" style="margin-top:0.5rem;">
-          <li><strong>Thứ nhất — Mức độ cụ thể quyết định khả năng định hướng:</strong> Yêu cầu chung chung khiến AI có nhiều cách diễn giải, trong khi yêu cầu cụ thể giúp thu hẹp phạm vi và tập trung vào đúng mục tiêu.</li>
-          <li><strong>Thứ hai — Bối cảnh và vai trò định hình lối tư duy:</strong> Khi được yêu cầu đóng vai giảng viên hoặc trợ lý lý luận văn học, AI tổ chức nội dung theo hướng giải thích, phân tích cấu trúc lập luận thay vì chỉ nêu định nghĩa.</li>
-          <li><strong>Thứ ba — Cấu trúc đầu ra kiểm soát chất lượng trình bày:</strong> Yêu cầu phân nhóm, lập bảng, nêu dẫn chứng hoặc xây dựng sơ đồ phân cấp giúp kết quả có hệ thống và thuận tiện cho tiếp nhận học thuật.</li>
+          <li><strong>Thứ nhất — Thu hẹp không gian xác suất nhờ mức độ cụ thể:</strong> LLM sinh câu trả lời bằng cách dự đoán chuỗi từ có xác suất cao nhất theo ngữ cảnh đầu vào. Một câu lệnh mơ hồ mở ra vô số hướng diễn giải trung bình, trong khi câu lệnh cụ thể khóa chặt mục tiêu và phạm vi kiến thức cần truy xuất.</li>
+          <li><strong>Thứ hai — Định khung tư duy qua Bối cảnh &amp; Vai trò (Role Priming):</strong> Xác lập vai trò (<em>trợ lý nghiên cứu lý luận văn học</em>, <em>giảng viên đại học</em>, <em>chuyên gia đánh giá năng lực</em>) kích hoạt hệ thuật ngữ, giọng điệu sư phạm và cấu trúc lập luận đặc thù của lĩnh vực đó thay vì chỉ đưa ra định nghĩa bề mặt.</li>
+          <li><strong>Thứ ba — Kiểm soát suy luận bằng chia bước (CoT) &amp; cấu trúc đầu ra:</strong> Yêu cầu xử lý tuần tự từ (1) đến (4)/(5) và xuất ra sơ đồ phân cấp, bảng đối chiếu hay mô hình quan hệ giúp AI duy trì mạch logic xuyên suốt thay vì nhảy cóc sang kết luận.</li>
+          <li><strong>Thứ tư — Neo định dạng &amp; giảm ảo giác nhờ Few-shot và giới hạn nguồn:</strong> Cung cấp ví dụ mẫu (như ở Tác vụ 3: <em>Câu hỏi – Đáp án – Giải thích</em>) giúp AI bắt chước chuẩn cấu trúc 100%, đồng thời ràng buộc <em>“chỉ sử dụng thông tin trong tài liệu, tách bạch diễn giải riêng”</em> hạn chế tối đa hiện tượng suy diễn không có căn cứ (hallucination).</li>
         </ul>
       </div>
     </section>
@@ -290,6 +674,22 @@
       </div>
     </section>
 
+    <!-- 5. Kết luận thực nghiệm -->
+    <section class="section-block reveal">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h2 class="section-title">Kết luận thực nghiệm</h2>
+      </div>
+      <div class="glass-card" style="border-color: var(--border-gold-strong);">
+        <p style="font-size:0.94rem; color:var(--text-secondary); margin-bottom:0.8rem;">
+          Thực nghiệm trên 9 câu lệnh cho thấy chất lượng prompt quyết định trực tiếp giá trị học thuật của câu trả lời từ AI. Một prompt hiệu quả không đơn thuần là câu lệnh dài hay phức tạp, mà phải hội tụ đủ <strong>mục tiêu, bối cảnh, phương pháp thực hiện và tiêu chuẩn đầu ra</strong>.
+        </p>
+        <p style="font-size:0.94rem; color:var(--moon-cream); margin-bottom:0;">
+          Việc làm chủ Prompt Engineering giúp sinh viên chuyển từ thói quen <em>“hỏi AI lấy đáp án”</em> sang khai thác AI như một <strong>công cụ hỗ trợ tư duy, hệ thống hóa tri thức và phát triển năng lực tự học</strong>. Dẫu vậy, vì AI vẫn có thể hiểu sai sắc thái hoặc tạo thông tin thiếu chính xác, tư duy phản biện và sự kiểm chứng đối chiếu văn bản gốc của người học luôn giữ vai trò quyết định.
+        </p>
+      </div>
+    </section>
+
     <div class="page-pager reveal">
       <a class="btn btn-outline" data-page="bai-2" href="bai-2.html">← Bài 2: Tìm kiếm &amp; Đánh giá</a>
       <a class="btn btn-outline" data-page="du-an" href="du-an.html">Trang Dự án</a>
@@ -311,7 +711,7 @@
     <button id="audio-melody-btn" class="audio-btn" type="button">♪ Chọn khúc (5 bài) ▾</button>
   </div>
 
-  <script src="scripts/config.js?v=5"></script>
-  <script src="scripts/effects.js?v=5"></script>
+  <script src="scripts/config.js?v=6"></script>
+  <script src="scripts/effects.js?v=6"></script>
 </body>
 </html>

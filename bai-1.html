@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bài 1: Quản lý tệp và thư mục — Digital Portfolio Đinh Thị Thảo Linh</title>
-  <link rel="stylesheet" href="styles/theme.css?v=5" />
+  <link rel="stylesheet" href="styles/theme.css?v=6" />
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"></div>
@@ -81,22 +81,23 @@
       </div>
       <div class="glass-card">
         <p style="color:var(--text-secondary); font-size:0.98rem;">
-          Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa tệp tin và thư mục một cách thành thạo trên hệ điều hành Windows (có thể điều chỉnh cho macOS/Linux).
+          Rèn luyện kỹ năng tạo, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin (<code>.txt</code>) cùng thư mục một cách thành thạo trên hệ điều hành Windows; từ đó xây dựng tư duy tổ chức dữ liệu học thuật khoa học, nhất quán và có khả năng mở rộng lâu dài.
         </p>
       </div>
     </section>
 
-    <!-- 2. Tóm tắt quá trình & Cây thư mục tương tác -->
+    <!-- 2. Cấu trúc cây thư mục khoa học & Quy trình thực hành -->
     <section class="section-block reveal">
       <div class="section-header">
         <span class="section-num">2</span>
         <h2 class="section-title">Cấu trúc cây thư mục khoa học &amp; Quy tắc đặt tên</h2>
       </div>
 
+      <!-- 2.1 Cây thư mục tương tác -->
       <div class="glass-card" style="margin-bottom:1.5rem;">
         <div class="card-kicker">2.1 · Cây thư mục tương tác (Bấm từng mục để đóng/mở và xem vai trò)</div>
         <p style="color:var(--text-secondary); font-size:0.93rem; margin-bottom:1.2rem;">
-          Trong bài thực hành, hệ thống lưu trữ được tổ chức phân cấp rõ ràng từ Cấp 1 đến Cấp 3 trong File Explorer để dễ dàng thao tác (tạo mới, đổi tên, sao chép, di chuyển, xóa và khôi phục):
+          Hệ thống lưu trữ thực hành được tổ chức phân cấp rõ ràng từ Cấp 1 đến Cấp 3 trong Windows File Explorer, tách bạch hoàn toàn giữa <strong>thư mục (File folder)</strong> và <strong>tệp văn bản (Text Document <code>.txt</code>)</strong>:
         </p>
 
         <div class="tree-widget">
@@ -114,8 +115,8 @@
                 <div class="tree-node">
                   <div class="tree-row"
                        data-name="📁 ThucHanh_ĐinhThịThảoLinh"
-                       data-level="Cấp 2 — Thư mục dự án / bài tập cá nhân"
-                       data-desc="Thư mục trung tâm gom toàn bộ tệp và thư mục con phục vụ bài thực hành cá nhân."
+                       data-level="Cấp 2 — Thư mục dự án / bài tập cá nhân (File folder)"
+                       data-desc="Thư mục trung tâm gom toàn bộ tệp văn bản và thư mục con phục vụ bài thực hành cá nhân."
                        data-rule="Áp dụng quy tắc [MụcĐích]_[HọTênSinhViên] giúp định danh ngay chủ sở hữu.">
                     <span class="tree-caret">▾</span>
                     <span>📁 <strong>ThucHanh_ĐinhThịThảoLinh</strong></span>
@@ -123,39 +124,39 @@
                   <div class="tree-children">
                     <div class="tree-node">
                       <div class="tree-row"
-                           data-name="📄 GhiChuQuanTrong.txt"
-                           data-level="Tệp tin chính (Cấp 2)"
-                           data-desc="Tệp tin ghi chú chính, đã thực hành thao tác đổi tên từ tệp gốc GhiChu.txt."
-                           data-rule="Viết liền PascalCase, không khoảng trắng, phản ánh đúng nội dung.">
+                           data-name="📄 GhiChuQuanTrong.txt (Bản gốc)"
+                           data-level="Tệp tin Cấp 2 — Text Document (1 KB)"
+                           data-desc="Tệp văn bản ghi chú chính (được tạo mới bằng New → Text Document và đổi tên từ GhiChu.txt). Bản gốc được giữ tại Cấp 2 để đối chiếu."
+                           data-rule="Viết liền PascalCase, đúng định dạng phần mở rộng .txt, không chứa khoảng trắng.">
                         <span class="tree-caret">•</span>
-                        <span>📄 GhiChuQuanTrong.txt</span>
+                        <span>📄 GhiChuQuanTrong.txt <em style="color:var(--text-muted); font-size:0.78rem;">(Text Document · Bản gốc)</em></span>
                       </div>
                     </div>
                     <div class="tree-node">
                       <div class="tree-row"
                            data-name="📁 TaiLieu"
-                           data-level="Cấp 3 — Thư mục con phân loại"
-                           data-desc="Chứa bản sao lưu tài liệu và các tệp dùng cho thao tác sao chép, di chuyển, xóa và khôi phục."
+                           data-level="Cấp 3 — Thư mục con phân loại (File folder)"
+                           data-desc="Chứa bản sao lưu của GhiChuQuanTrong.txt (sau thao tác Copy/Paste &amp; thử nghiệm xóa–khôi phục từ Recycle Bin) và tệp DiChuyen.txt được chuyển vào bằng Cut/Paste."
                            data-rule="Viết liền PascalCase không dấu để tránh lỗi đường dẫn đa nền tảng.">
                         <span class="tree-caret">▾</span>
                         <span>📁 <strong>TaiLieu</strong></span>
                       </div>
                       <div class="tree-children">
                         <div class="tree-row"
-                             data-name="📄 GhiChuQuanTrong.txt (Bản sao)"
-                             data-level="Tệp Cấp 3 — Bản sao lưu"
-                             data-desc="Bản sao lưu từ thư mục cấp 2; thực hành thao tác xóa vào Recycle Bin và khôi phục an toàn."
-                             data-rule="Giữ đồng nhất tên tệp để kiểm soát bản sao.">
+                             data-name="📄 GhiChuQuanTrong.txt (Bản sao lưu)"
+                             data-level="Tệp Cấp 3 — Text Document (1 KB)"
+                             data-desc="Bản sao lưu được sao chép (Ctrl+C / Ctrl+V) từ thư mục Cấp 2 vào TaiLieu; dùng thực hành xóa vào Recycle Bin và khôi phục an toàn (Restore)."
+                             data-rule="Giữ đồng nhất tên tệp bản sao trong thư mục con chuyên biệt.">
                           <span class="tree-caret">•</span>
-                          <span>📄 GhiChuQuanTrong.txt</span>
+                          <span>📄 GhiChuQuanTrong.txt <em style="color:var(--text-muted); font-size:0.78rem;">(Bản sao)</em></span>
                         </div>
                         <div class="tree-row"
                              data-name="📄 DiChuyen.txt"
-                             data-level="Tệp Cấp 3 — Thực hành di chuyển"
-                             data-desc="Tệp thực hành thao tác di chuyển (Cut/Paste) giữa các cấp thư mục và xóa vĩnh viễn."
+                             data-level="Tệp Cấp 3 — Text Document (1 KB)"
+                             data-desc="Tệp văn bản tạo tại Cấp 2 rồi di chuyển hoàn toàn (Ctrl+X / Ctrl+V) vào bên trong TaiLieu nhằm phân biệt rõ thao tác Di chuyển với Sao chép."
                              data-rule="Tên tệp PascalCase ngắn gọn, nhận diện tức thì mục đích thực hành.">
                           <span class="tree-caret">•</span>
-                          <span>📄 DiChuyen.txt</span>
+                          <span>📄 DiChuyen.txt <em style="color:var(--text-muted); font-size:0.78rem;">(Đã di chuyển)</em></span>
                         </div>
                       </div>
                     </div>
@@ -182,58 +183,101 @@
         </div>
       </div>
 
-      <!-- Ảnh chụp minh họa File Explorer + Quy tắc đặt tên -->
-      <div class="grid-2">
-        <figure class="evidence-figure">
-          <img src="assets/images/bai1-explorer.jpg" alt="Ảnh chụp cấu trúc thư mục trong File Explorer" />
-          <span class="evidence-zoom-badge">⤢ Phóng to</span>
-          <figcaption class="evidence-caption">
-            Minh họa cấu trúc thư mục <strong>ThucHanh_ĐinhThịThảoLinh</strong> trong Windows File Explorer
-          </figcaption>
-        </figure>
-
-        <div class="glass-card">
-          <div class="card-kicker">2.2 · Quy tắc đặt tên sáng tạo &amp; Lý do thiết kế</div>
-          <ul class="styled-list" style="margin-bottom:1.1rem;">
-            <li><strong>Thư mục dự án:</strong> <code>[MụcĐích]_[HọTênSinhViên]</code> — Ví dụ: <code>ThucHanh_ĐinhThịThảoLinh</code>.</li>
-            <li><strong>Tệp tin &amp; thư mục con:</strong> Viết liền kiểu <strong>PascalCase</strong>, không chứa khoảng trắng — Ví dụ: <code>TaiLieu</code>, <code>GhiChuQuanTrong.txt</code>, <code>DiChuyen.txt</code>.</li>
-            <li><strong>Chuẩn mở rộng cho hồ sơ học tập chuyên sâu:</strong> Bấm vào từng thành phần bên dưới để xem ý nghĩa:</li>
-          </ul>
-
-          <div class="anatomy-bar" style="margin-bottom:0.8rem;">
-            <span class="anatomy-part active" data-explain="Ngày tạo/cập nhật theo định dạng YYYYMMDD giúp máy tính tự động sắp xếp tệp đúng trình tự thời gian.">20261014</span>
-            <span>_</span>
-            <span class="anatomy-part" data-explain="Mã môn học hoặc mã dự án giúp phân tách nhanh khi tìm kiếm toàn ổ đĩa.">CNTT</span>
-            <span>_</span>
-            <span class="anatomy-part" data-explain="Tên nội dung viết liền PascalCase không dấu tránh lỗi đường dẫn khi chia sẻ lên đám mây.">BaiTap1_ThaoTacTepTin</span>
-            <span>_</span>
-            <span class="anatomy-part" data-explain="Số hiệu phiên bản (v1, v2, final) tránh ghi đè nhầm tệp gốc và dễ theo dõi lịch sử chỉnh sửa.">v1.docx</span>
+      <!-- Quy trình 6 bước thực hành -->
+      <div class="glass-card" style="margin-bottom:1.5rem;">
+        <div class="card-kicker">2.2 · Chuỗi 6 thao tác thực hành trên File Explorer</div>
+        <div class="process-steps" style="margin-top:0.65rem;">
+          <div class="process-step-card">
+            <span class="process-step-num">Bước 01 · Tạo cấu trúc</span>
+            <span class="process-step-title">Khởi tạo thư mục chính &amp; con</span>
+            <p class="process-step-desc">Tạo thư mục dự án <code>ThucHanh_ĐinhThịThảoLinh</code> trong <code>Documents</code> và thư mục con <code>TaiLieu</code>.</p>
           </div>
-          <p id="anatomy-explain" style="font-size:0.84rem; color:var(--moon-ivory); background:rgba(226,197,131,0.09); border:1px solid rgba(226,197,131,0.25); padding:0.65rem 0.85rem; border-radius:8px;">
-            Ngày tạo/cập nhật theo định dạng YYYYMMDD giúp máy tính tự động sắp xếp tệp đúng trình tự thời gian.
-          </p>
+          <div class="process-step-card">
+            <span class="process-step-num">Bước 02 · Tạo &amp; Đổi tên</span>
+            <span class="process-step-title">Tạo tệp văn bản .txt chuẩn</span>
+            <p class="process-step-desc">Dùng <em>New → Text Document</em> tạo <code>GhiChu.txt</code>, nhập nội dung rồi nhấn <code>F2</code> đổi tên thành <code>GhiChuQuanTrong.txt</code>.</p>
+          </div>
+          <div class="process-step-card">
+            <span class="process-step-num">Bước 03 · Sao chép</span>
+            <span class="process-step-title">Nhân bản tệp vào TaiLieu</span>
+            <p class="process-step-desc">Sao chép (<code>Ctrl+C</code> / <code>Ctrl+V</code>) tệp <code>GhiChuQuanTrong.txt</code> vào <code>TaiLieu</code> — tạo bản sao lưu trong khi vẫn giữ bản gốc ở Cấp 2.</p>
+          </div>
+          <div class="process-step-card">
+            <span class="process-step-num">Bước 04 · Di chuyển</span>
+            <span class="process-step-title">Chuyển DiChuyen.txt vào TaiLieu</span>
+            <p class="process-step-desc">Tạo tệp văn bản <code>DiChuyen.txt</code> ở Cấp 2 rồi dùng <code>Ctrl+X</code> / <code>Ctrl+V</code> chuyển trọn vẹn vào <code>TaiLieu</code> (không còn bản dư ở ngoài).</p>
+          </div>
+          <div class="process-step-card">
+            <span class="process-step-num">Bước 05 · Xóa &amp; Khôi phục</span>
+            <span class="process-step-title">Kiểm thử Recycle Bin</span>
+            <p class="process-step-desc">Xóa tạm bản sao trong <code>TaiLieu</code> bằng <code>Delete</code>, mở <em>Recycle Bin</em> chọn <strong>Restore</strong> để chứng minh cơ chế phục hồi an toàn.</p>
+          </div>
+          <div class="process-step-card">
+            <span class="process-step-num">Bước 06 · Đối chiếu</span>
+            <span class="process-step-title">Kiểm tra đúng định dạng &amp; vị trí</span>
+            <p class="process-step-desc">Bật hiển thị cột <em>Type</em> &amp; <em>Size</em> trong File Explorer để xác nhận <code>TaiLieu</code> là <strong>File folder</strong> còn các tệp <code>.txt</code> đúng là <strong>Text Document</strong>.</p>
+          </div>
         </div>
       </div>
 
-      <div class="glass-card" style="margin-top:1.4rem;">
-        <div class="card-kicker">Lý do thiết kế quy tắc đặt tên</div>
-        <div class="grid-3" style="margin-top:0.5rem;">
+      <!-- 2 Ảnh chụp minh họa File Explorer đối chiếu trực tiếp Cấp 2 và Cấp 3 -->
+      <div class="grid-2" style="margin-bottom:1.5rem;">
+        <figure class="evidence-figure">
+          <img src="assets/images/bai1-explorer.png" alt="Ảnh chụp thư mục Cấp 2 ThucHanh_ĐinhThịThảoLinh trong Windows File Explorer" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">
+            <strong>Ảnh 1 (Cấp 2):</strong> Bên trong <code>Documents &gt; ThucHanh_ĐinhThịThảoLinh</code> gồm thư mục <code>TaiLieu</code> (File folder) và bản gốc <code>GhiChuQuanTrong.txt</code> (Text Document · 1 KB)
+          </figcaption>
+        </figure>
+
+        <figure class="evidence-figure">
+          <img src="assets/images/bai1-explorer-tailieu.png" alt="Ảnh chụp thư mục Cấp 3 TaiLieu trong Windows File Explorer" />
+          <span class="evidence-zoom-badge">⤢ Phóng to</span>
+          <figcaption class="evidence-caption">
+            <strong>Ảnh 2 (Cấp 3):</strong> Bên trong <code>ThucHanh_ĐinhThịThảoLinh &gt; TaiLieu</code> gồm <code>DiChuyen.txt</code> (đã di chuyển) và <code>GhiChuQuanTrong.txt</code> (bản sao) — đều chuẩn <strong>Text Document</strong>
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- 2.3 Quy tắc đặt tên sáng tạo & Lý do thiết kế -->
+      <div class="glass-card" style="margin-bottom:1.4rem;">
+        <div class="card-kicker">2.3 · Quy tắc đặt tên sáng tạo &amp; Giải phẫu tên tệp chuẩn học thuật</div>
+        <ul class="styled-list" style="margin-bottom:1.1rem;">
+          <li><strong>Thư mục dự án:</strong> <code>[MụcĐích]_[HọTênSinhViên]</code> — Ví dụ: <code>ThucHanh_ĐinhThịThảoLinh</code>.</li>
+          <li><strong>Tệp tin &amp; thư mục con:</strong> Viết liền kiểu <strong>PascalCase</strong>, không chứa khoảng trắng, giữ đúng đuôi định dạng chuẩn hệ điều hành (<code>.txt</code>, <code>.docx</code>, <code>.pdf</code>) — Ví dụ: <code>TaiLieu</code>, <code>GhiChuQuanTrong.txt</code>, <code>DiChuyen.txt</code>.</li>
+          <li><strong>Chuẩn mở rộng cho hồ sơ học tập chuyên sâu:</strong> Bấm vào từng thành phần bên dưới để xem vai trò:</li>
+        </ul>
+
+        <div class="anatomy-bar" style="margin-bottom:0.8rem;">
+          <span class="anatomy-part active" data-explain="Ngày tạo/cập nhật theo định dạng YYYYMMDD giúp máy tính tự động sắp xếp tệp đúng trình tự thời gian.">20261014</span>
+          <span>_</span>
+          <span class="anatomy-part" data-explain="Mã môn học hoặc mã dự án giúp phân tách nhanh khi tìm kiếm toàn ổ đĩa.">CNTT</span>
+          <span>_</span>
+          <span class="anatomy-part" data-explain="Tên nội dung viết liền PascalCase không dấu tránh lỗi đường dẫn và ký tự Unicode khi chia sẻ lên đám mây.">BaiTap1_ThaoTacTepTin</span>
+          <span>_</span>
+          <span class="anatomy-part" data-explain="Số hiệu phiên bản (v1, v2, final) tránh ghi đè nhầm tệp gốc và dễ theo dõi lịch sử chỉnh sửa.">v1.docx</span>
+        </div>
+        <p id="anatomy-explain" style="font-size:0.86rem; color:var(--moon-ivory); background:rgba(226,197,131,0.09); border:1px solid rgba(226,197,131,0.25); padding:0.7rem 0.9rem; border-radius:8px;">
+          Ngày tạo/cập nhật theo định dạng YYYYMMDD giúp máy tính tự động sắp xếp tệp đúng trình tự thời gian.
+        </p>
+
+        <div class="grid-3" style="margin-top:1.25rem;">
           <div class="info-item">
-            <div class="info-label">✦ Phân định rõ chủ sở hữu &amp; nội dung</div>
+            <div class="info-label">✦ Phân định chủ sở hữu &amp; nội dung</div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.35rem;">
-              Giúp giảng viên hoặc bản thân nhận diện ngay mục đích và người thực hiện mà không cần mở tệp.
+              Giúp giảng viên hoặc bản thân nhận diện ngay mục đích, học phần và người thực hiện mà không cần mở từng tệp.
             </p>
           </div>
           <div class="info-item">
-            <div class="info-label">✦ Tránh lỗi hệ thống</div>
+            <div class="info-label">✦ Tương thích đa nền tảng</div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.35rem;">
-              Viết liền không dấu hoặc dùng dấu gạch dưới (<code>_</code>) thay khoảng trắng giúp hạn chế lỗi đường dẫn khi sao lưu lên đám mây hoặc chia sẻ trực tuyến.
+              Viết liền không dấu, dùng gạch dưới (<code>_</code>) thay khoảng trắng giúp tránh lỗi mã hóa URL (<code>%20</code>) khi đồng bộ Google Drive, OneDrive hoặc GitHub.
             </p>
           </div>
           <div class="info-item">
-            <div class="info-label">✦ Tối ưu tìm kiếm &amp; quản lý phiên bản</div>
+            <div class="info-label">✦ Kiểm soát phiên bản &amp; sắp xếp</div>
             <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.35rem;">
-              Tên ngắn gọn phản ánh chức năng (<em>GhiChuQuanTrong</em>, <em>TaiLieu</em>) kết hợp ngày tháng và phiên bản giúp tự động sắp xếp khoa học và tránh ghi đè nhầm tệp gốc.
+              Tiền tố ngày <code>YYYYMMDD</code> kết hợp hậu tố <code>v1/v2/final</code> giúp tự động sắp xếp theo thời gian và loại bỏ hoàn toàn thói quen đặt tên <em>“final_cuoi_cung_2”</em>.
             </p>
           </div>
         </div>
@@ -249,7 +293,7 @@
         <h2 class="section-title">Sản phẩm Minh chứng</h2>
       </div>
       <p style="color:var(--text-secondary); margin-bottom:1rem; font-size:0.94rem;">
-        Đây là tệp Word đã được tải lên. Kính mời thầy cô và các bạn nhấn vào tệp, sau đó cuộn để xem đầy đủ nội dung.
+        Đây là tệp Word báo cáo chi tiết đã được tải lên Google Drive. Kính mời thầy cô và các bạn cuộn trực tiếp trong khung hoặc nhấn <strong>Mở trong tab mới ↗</strong> để xem toàn màn hình.
       </p>
       <div class="drive-embed-shell">
         <div class="drive-embed-header">
@@ -259,45 +303,92 @@
         <iframe class="drive-embed-frame"
                 src="https://drive.google.com/file/d/1GIeMidGotPUZLs1NC0Q9v8L0WXISzf5X/preview"
                 title="Bài tập 1 — Thao tác cơ bản với tệp tin và thư mục"
+                allow="autoplay"
                 loading="lazy"></iframe>
+        <div class="drive-embed-note">
+          <span>✦ Mẹo hiển thị: Nếu trình duyệt ẩn danh chặn cookie bên thứ ba làm khung xem trước chưa tải, vui lòng nhấn nút <strong>Mở trong tab mới ↗</strong> ở góc trên bên phải.</span>
+        </div>
       </div>
     </section>
 
-    <!-- 4. Phân tích chuyên sâu -->
+    <!-- 4. Phân tích chuyên sâu về tổ chức dữ liệu -->
     <section class="section-block reveal">
       <div class="section-header">
         <span class="section-num">4</span>
-        <h2 class="section-title">Phân tích chuyên sâu về tổ chức dữ liệu</h2>
+        <h2 class="section-title">Phân tích chuyên sâu về tổ chức dữ liệu học thuật</h2>
       </div>
-      <div class="grid-2">
+      <div class="grid-2" style="margin-bottom:1.5rem;">
         <article class="glass-card tilt-card">
-          <div class="card-kicker">01 · Khoa học</div>
-          <h3 class="card-heading">Cách tổ chức dữ liệu khoa học</h3>
+          <div class="card-kicker">01 · Kiến trúc phân cấp</div>
+          <h3 class="card-heading">Tách bạch vòng đời tài liệu</h3>
           <p style="font-size:0.92rem; color:var(--text-secondary);">
-            Cấu trúc thư mục được xây dựng theo mô hình phân cấp rõ ràng (ví dụ: Năm học / Học kỳ → Môn học → Phân loại tài liệu như Bài giảng, Tài liệu tham khảo, Bài tập). Việc tách biệt giữa tài liệu gốc, bản nháp và sản phẩm hoàn thiện giúp không gian làm việc số luôn gọn gàng, tránh tình trạng lưu trữ dàn trải hoặc ghi đè nhầm phiên bản.
+            Áp dụng mô hình phân tầng theo trục thời gian và chức năng (<em>Năm học → Học kỳ → Học phần → Vòng đời tệp</em>). Luôn tách biệt 3 thư mục con: <strong>01_NguonGoc</strong> (tài liệu PDF/tác phẩm nguyên bản chỉ đọc), <strong>02_BanNhap</strong> (các bản nháp có đánh số phiên bản) và <strong>03_SanPham_Final</strong> (bản nộp chính thức), giúp triệt tiêu rủi ro ghi đè dữ liệu gốc.
           </p>
         </article>
         <article class="glass-card tilt-card">
-          <div class="card-kicker">02 · Mở rộng</div>
-          <h3 class="card-heading">Tính mở rộng cao</h3>
+          <div class="card-kicker">02 · Tính mở rộng chuyên ngành</div>
+          <h3 class="card-heading">Áp dụng lâu dài cho ngành Văn học</h3>
           <p style="font-size:0.92rem; color:var(--text-secondary);">
-            Nhờ thiết kế theo cấu trúc khung chuẩn ngay từ đầu, hệ thống thư mục dễ dàng nhân bản và mở rộng cho các học kỳ tiếp theo, các dự án nghiên cứu mới hoặc lưu trữ tài liệu chuyên ngành (như tác phẩm, công trình phê bình) mà không làm phá vỡ bố cục tổng thể.
+            Sinh viên Văn học xử lý lượng lớn văn bản tác phẩm, bài báo phê bình, trích dẫn và bản thảo tiểu luận. Một khung thư mục chuẩn hóa ngay từ năm nhất giúp dễ dàng nhân bản qua 4 năm đại học và tích lũy thành kho tư liệu sẵn sàng cho khóa luận tốt nghiệp mà không cần sắp xếp lại từ đầu.
           </p>
         </article>
         <article class="glass-card tilt-card">
-          <div class="card-kicker">03 · Tra cứu</div>
-          <h3 class="card-heading">Khả năng tìm kiếm nhanh</h3>
+          <div class="card-kicker">03 · Tra cứu tức thì</div>
+          <h3 class="card-heading">Chuẩn hóa siêu dữ liệu trong tên tệp</h3>
           <p style="font-size:0.92rem; color:var(--text-secondary);">
-            Quy tắc đặt tên tệp nhất quán theo cấu trúc <code>[YYYYMMDD]_[MãMôn/DựÁn]_[TênTàiLiệu]_[PhiênBản]</code> (viết không dấu, dùng gạch dưới thay khoảng trắng) giúp máy tính sắp xếp tài liệu tự động theo trình tự thời gian. Khi cần tra cứu, chỉ cần gõ một từ khóa ngắn là có thể định vị chính xác tệp tin trong vài giây thay vì phải mở từng thư mục.
+            Tên tệp theo mẫu <code>[YYYYMMDD]_[MãMôn]_[ChủĐề]_[vX]</code> đóng vai trò như lớp siêu dữ liệu (metadata) trực quan. Chỉ cần tìm theo mã môn (<code>VHNB</code>, <code>CNTT</code>) hoặc ngày tháng trong Windows Search / Google Drive là định vị đúng tệp trong vài giây.
           </p>
         </article>
         <article class="glass-card tilt-card">
-          <div class="card-kicker">04 · An toàn</div>
-          <h3 class="card-heading">Sao lưu &amp; giảm thiểu rủi ro mất file</h3>
+          <div class="card-kicker">04 · An toàn dữ liệu (Quy tắc 3–2–1)</div>
+          <h3 class="card-heading">Sao lưu đa tầng &amp; quản trị rủi ro</h3>
           <p style="font-size:0.92rem; color:var(--text-secondary);">
-            Áp dụng nguyên tắc sao lưu định kỳ kết hợp giữa lưu trữ cục bộ (ổ cứng máy tính) và đồng bộ đám mây (Google Drive / OneDrive). Cách làm này không chỉ bảo vệ dữ liệu an toàn trước các sự cố phần cứng, virus hay xóa nhầm, mà còn cho phép truy cập, chỉnh sửa tài liệu linh hoạt trên nhiều thiết bị và khôi phục lại lịch sử phiên bản cũ khi cần thiết.
+            Vận dụng nguyên tắc sao lưu <strong>3–2–1</strong>: duy trì <strong>3 bản sao</strong> cho tài liệu quan trọng (bản làm việc, bản sao dự phòng, bản đám mây), lưu trên <strong>2 phương tiện</strong> (ổ cứng máy tính + lưu trữ đám mây) với ít nhất <strong>1 bản ngoài thiết bị</strong> (Google Drive / OneDrive có lịch sử phiên bản) để phòng ngừa hỏng ổ cứng, mã độc hoặc xóa nhầm vĩnh viễn.
           </p>
         </article>
+      </div>
+
+      <!-- Bảng chuẩn hóa mô hình tổ chức dữ liệu 4 tầng cho sinh viên Văn học -->
+      <div class="glass-card">
+        <div class="card-kicker">✦ Ứng dụng thực tế · Mô hình tổ chức kho dữ liệu 4 tầng ngành Văn học</div>
+        <div class="eval-table-wrap">
+          <table class="eval-table">
+            <thead>
+              <tr>
+                <th>Tầng phân cấp</th>
+                <th>Quy ước đặt tên mẫu</th>
+                <th>Ví dụ thực tế (K70VH-B)</th>
+                <th>Giá trị quản trị dữ liệu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tầng 1 · Niên khóa</strong></td>
+                <td><code>[NămHọc]_HK[Số]</code></td>
+                <td><code>2026-2027_HK1</code></td>
+                <td>Đóng gói trọn vẹn hồ sơ theo từng kỳ học, dễ lưu trữ định kỳ.</td>
+              </tr>
+              <tr>
+                <td><strong>Tầng 2 · Học phần</strong></td>
+                <td><code>[MãMôn]_[TenMonHoc]</code></td>
+                <td><code>CNTT_CongNgheSoAI</code>, <code>VHNB_VanHocNhatBan</code></td>
+                <td>Cô lập không gian từng môn, tránh lẫn lộn tài liệu khi học song song 6–7 môn.</td>
+              </tr>
+              <tr>
+                <td><strong>Tầng 3 · Phân loại</strong></td>
+                <td><code>01_BaiGiang</code> · <code>02_TaiLieu</code> · <code>03_BaiTap</code></td>
+                <td><code>02_TaiLieu_PheBinh</code>, <code>03_BaiTap_Portfolio</code></td>
+                <td>Đánh số tiền tố <code>01–03</code> cố định thứ tự ưu tiên đọc thay vì đảo theo bảng chữ cái.</td>
+              </tr>
+              <tr>
+                <td><strong>Tầng 4 · Tệp tin</strong></td>
+                <td><code>[YYYYMMDD]_[Mã]_[Ten]_[vX]</code></td>
+                <td><code>20261014_VHNB_Kitchen_PhanTich_v2.docx</code></td>
+                <td>Tự động sắp theo thời gian, bảo toàn lịch sử sửa bài, tìm kiếm trong &lt;3 giây.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -321,7 +412,7 @@
     <button id="audio-melody-btn" class="audio-btn" type="button">♪ Chọn khúc (5 bài) ▾</button>
   </div>
 
-  <script src="scripts/config.js?v=5"></script>
-  <script src="scripts/effects.js?v=5"></script>
+  <script src="scripts/config.js?v=6"></script>
+  <script src="scripts/effects.js?v=6"></script>
 </body>
 </html>
